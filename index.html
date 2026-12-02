@@ -179,14 +179,17 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:rgba(5,8,24,
   <h2 class="rv">Descarga Voltrix</h2>
   <div class="dl">
     <div class="box rv">
-      <div class="row"><span>Versión</span><b>1.0</b></div>
+      <div class="row"><span>Versión estable</span><b>1.0</b></div>
+      <div class="row"><span>Versión experimental</span><b>1.5</b></div>
       <div class="row"><span>Sistema operativo</span><b>Windows 10 y 11</b></div>
       <div class="row"><span>Instalador</span><b>.exe</b></div>
       <div class="row"><span>Requisitos mínimos</span><b>Ninguno especial, es liviano</b></div>
     </div>
     <div class="box dlbox rv">
-      <a class="btn p" id="dlBtn" href="#descargas"><svg class="ic"><use href="#dl"/></svg><span id="dlTxt">Descargar Voltrix 1.0</span></a>
+      <a class="btn p" id="dlBtn" href="#descargas"><svg class="ic"><use href="#dl"/></svg><span id="dlTxt">Descargar versión estable</span></a>
       <p class="small" id="dlNote"></p>
+      <a class="btn" id="expBtn" href="#descargas"><svg class="ic"><use href="#bolt"/></svg>Descargar 1.5 Experimental</a>
+      <p class="small">La versión experimental incluye cambios en prueba y puede tener errores.</p>
     </div>
   </div>
 </section>
@@ -221,9 +224,11 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:rgba(5,8,24,
 
 <script>
 // Pega aquí el link de descarga del instalador .exe cuando lo tengas.
-const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/download/v1.0/Voltrix.exe";
+const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/download/Voltrix.exe";
+const EXPERIMENTAL_URL = "https://github.com/elowency/Voltrix/releases/download/v1.5-experimental/Voltrix.exe";
 
 (function(){
+  document.getElementById('expBtn').href=EXPERIMENTAL_URL;
   var btn=document.getElementById('dlBtn'),txt=document.getElementById('dlTxt'),note=document.getElementById('dlNote');
   if(DOWNLOAD_URL){btn.href=DOWNLOAD_URL;note.textContent='Instalador .exe para Windows 10 y 11.';}
   else{btn.setAttribute('aria-disabled','true');txt.textContent='Disponible pronto';note.textContent='El instalador estará aquí en cuanto esté publicado. Únete al Discord para enterarte.';btn.addEventListener('click',function(e){e.preventDefault();});}
