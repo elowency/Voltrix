@@ -57,7 +57,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .mini{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:24px 22px 60px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(14,22,52,.9),rgba(7,11,30,.9));transition:border-color .25s,transform .25s}
 .mini:hover{border-color:rgba(80,140,255,.6);transform:translateY(-4px)}
 .mini .ic{width:30px;height:30px;margin-bottom:6px}
-.mini h3{font-size:21px;font-weight:700}
+.mini h3,.mini .mini-title{font-size:21px;font-weight:700}
 .mini p{color:var(--mu);font-size:15.5px;max-width:200px}
 .mini .go{position:absolute;right:18px;bottom:18px;width:36px;height:36px;border-radius:50%;background:rgba(47,123,255,.2);display:grid;place-items:center}
 .c1 .ic{color:var(--cy)}.c2 .ic{color:#9b7bff}.c3 .ic{color:#19c5ff}.c4 .ic{color:#8a5cff}
@@ -102,13 +102,326 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:rgba(5,8,24,
 .minis{grid-template-columns:repeat(2,1fr);margin-top:-60px}
 .feat{grid-template-columns:1fr}.dl{grid-template-columns:1fr}
 }
-@media(max-width:860px){
+@media(max-width:1200px){.join{display:none}}
+@media(max-width:1060px){
 .burger{display:flex}.join{display:none}
 .links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;padding:10px;border:1px solid var(--line);border-radius:26px;background:rgba(6,10,28,.96)}
 .links.open{display:flex}.nav{position:relative}
 }
 @media(max-width:560px){.minis{grid-template-columns:1fr}.eyebrow::after{display:none}.cta .btn{width:100%;justify-content:center}.ft a.d{margin-left:0}.ft i{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art img{animation:none}.rv{transition:none}}
+/* ============================================================
+   Cuenta Voltrix · login, registro y panel
+   ============================================================ */
+[hidden]{display:none!important}
+body.lock{overflow:hidden}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.auth-chip{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 16px 0 7px;border-radius:999px;border:1px solid rgba(120,150,255,.28);background:rgba(10,17,40,.65);color:var(--tx);font:600 14px/1 'Manrope',system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
+.auth-chip:hover{border-color:rgba(80,140,255,.7);background:rgba(47,123,255,.14);box-shadow:0 0 22px rgba(47,123,255,.28);transform:translateY(-1px)}
+.auth-chip .chip-ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(47,123,255,.18);color:#cfe0ff;flex-shrink:0}
+.auth-chip .chip-ic .ic{width:16px;height:16px}
+.auth-chip .chip-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#02101f;font-size:12px;font-weight:800;letter-spacing:.02em;flex-shrink:0}
+.auth-chip .chip-av::before{content:attr(data-ini)}
+.auth-chip .chip-label{white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.auth-chip.logged{border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.08);padding-right:13px}
+.auth-chip.logged:hover{background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.6);box-shadow:0 0 22px rgba(34,211,238,.24)}
+
+.linklike{display:inline;border:0;background:none;padding:0;color:#8fb4ff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.linklike:hover{color:#cfe0ff;border-color:rgba(140,180,255,.6)}
+
+/* modal */
+.vx-modal{position:fixed;inset:0;z-index:100;display:none;overflow-y:auto;padding:24px}
+.vx-modal.open{display:flex;align-items:center;justify-content:center}
+.vx-backdrop{position:fixed;inset:0;background:rgba(2,5,16,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:vxFade .25s ease both}
+.auth-card{position:relative;width:min(980px,100%);max-height:calc(100dvh - 48px);display:grid;grid-template-columns:1fr 1.04fr;border-radius:30px;overflow:hidden;border:1px solid rgba(120,150,255,.24);background:#070c1f;box-shadow:0 50px 140px rgba(0,0,0,.66),0 0 0 1px rgba(255,255,255,.02) inset;animation:vxPop .32s cubic-bezier(.2,.9,.25,1) both}
+.auth-side{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:38px 38px 32px;background:
+  radial-gradient(420px 300px at 18% 8%,rgba(34,211,238,.24),transparent 62%),
+  radial-gradient(520px 420px at 100% 100%,rgba(124,77,255,.32),transparent 64%),
+  linear-gradient(155deg,#0b1738,#070c1f 70%)}
+.auth-side::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,150,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.06) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(circle at 30% 20%,#000,transparent 72%);pointer-events:none}
+.auth-side::after{content:"";position:absolute;width:340px;height:340px;right:-150px;bottom:-120px;border-radius:50%;border:1px solid rgba(124,77,255,.28);box-shadow:0 0 0 60px rgba(124,77,255,.045),0 0 0 120px rgba(34,211,238,.025);pointer-events:none}
+.auth-side>*{position:relative;z-index:1}
+.auth-logo{display:flex;align-items:center;gap:13px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.auth-logo .vx-v{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(34,211,238,.2),rgba(124,77,255,.24));border:1px solid rgba(120,180,255,.4);box-shadow:0 8px 24px rgba(47,123,255,.25),inset 0 1px 0 rgba(255,255,255,.14)}
+.auth-logo .vx-v span{font-size:25px;font-weight:800;font-style:italic;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(1px)}
+.auth-kicker{color:#7f8dff;font-size:11.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;margin-bottom:14px}
+.auth-side h2{font-size:clamp(30px,3.4vw,44px);line-height:1.04;letter-spacing:-.04em;font-weight:800;margin:0 0 16px}
+.auth-side h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-side p{color:#9aa8cf;font-size:15px;line-height:1.55;max-width:330px}
+.auth-perks{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:12px;color:#c6d3f6;font-size:14px;font-weight:600}
+.auth-perks li{display:flex;align-items:center;gap:11px}
+.auth-perks .ic{width:17px;height:17px;color:#22d3ee;flex-shrink:0}
+.auth-foot{font-size:12.5px;color:#6f7da6;letter-spacing:.04em}
+.auth-panel{position:relative;padding:36px 40px 30px;overflow-y:auto;background:linear-gradient(180deg,rgba(11,18,43,.55),rgba(7,12,31,.9))}
+.auth-close{position:absolute;top:18px;right:18px;z-index:3}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(10,17,40,.7);color:#c6d3f6;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s;flex-shrink:0}
+.icon-btn:hover{background:rgba(47,123,255,.16);border-color:rgba(80,140,255,.55);color:#fff;transform:translateY(-1px)}
+.icon-btn .ic{width:18px;height:18px}
+.auth-tabs{display:flex;gap:4px;padding:4px;border-radius:14px;border:1px solid var(--line);background:rgba(4,8,22,.55);margin:0 40px 26px 0;width:fit-content}
+.auth-tabs button{border:0;background:none;color:#8e9cc4;font:700 13.5px/1 'Manrope',system-ui,sans-serif;padding:10px 16px;border-radius:10px;cursor:pointer;transition:color .2s,background .2s,box-shadow .2s}
+.auth-tabs button:hover{color:#eaf0ff}
+.auth-tabs button.on{color:#fff;background:rgba(47,123,255,.2);box-shadow:0 0 0 1px rgba(70,140,255,.35) inset}
+.auth-form h2{font-size:clamp(25px,2.6vw,31px);line-height:1.08;letter-spacing:-.03em;margin:0 0 8px;font-weight:800}
+.auth-sub{color:#93a1c9;font-size:14px;line-height:1.5;margin:0 0 24px}
+.field{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#93a2c9;margin-bottom:15px}
+.field input{width:100%;height:47px;border-radius:13px;border:1px solid rgba(120,150,255,.2);background:rgba(4,8,22,.62);color:#eaf0ff;font:600 14.5px/1.2 'Manrope',system-ui,sans-serif;padding:0 14px;transition:border-color .2s,box-shadow .2s,background .2s;letter-spacing:0;text-transform:none}
+.field input::placeholder{color:#5d6b93;font-weight:600}
+.field input:focus{outline:none;border-color:rgba(34,211,238,.62);box-shadow:0 0 0 3px rgba(34,211,238,.1);background:rgba(4,8,22,.85)}
+.field input:-webkit-autofill{-webkit-text-fill-color:#eaf0ff;-webkit-box-shadow:0 0 0 1000px #070d22 inset;caret-color:#eaf0ff}
+.field-wrap{position:relative;display:block}
+.field-wrap input{padding-right:48px}
+.eye{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:#7f8db5;display:grid;place-items:center;cursor:pointer;transition:color .2s,background .2s}
+.eye:hover{color:#cfe0ff;background:rgba(47,123,255,.12)}
+.eye .ic{width:17px;height:17px}
+.auth-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2px 0 16px;flex-wrap:wrap}
+.check{display:inline-flex;align-items:center;gap:9px;color:#9aa8cf;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+.check input{appearance:none;width:18px;height:18px;border-radius:6px;border:1px solid rgba(120,150,255,.35);background:rgba(4,8,22,.6);margin:0;cursor:pointer;position:relative;transition:background .2s,border-color .2s;flex-shrink:0}
+.check input:checked{background:linear-gradient(135deg,#22d3ee,#2f7bff);border-color:transparent}
+.check input:checked::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid #02101f;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.check a,.check button{color:#8fb4ff}
+.auth-row .linklike{font-size:12.5px;font-weight:700}
+.form-error{min-height:0;font-size:13px;line-height:1.45;color:#ff9fb1;background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.24);border-radius:11px;padding:0 12px;max-height:0;overflow:hidden;transition:max-height .25s,padding .25s;margin:0 0 0}
+.form-error.show{max-height:120px;padding:10px 12px;margin:0 0 14px}
+.form-ok{font-size:13px;line-height:1.45;color:#8ff0d0;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.24);border-radius:11px;padding:10px 12px;margin:0 0 14px}
+.auth-submit{width:100%;justify-content:center;margin-top:4px;padding:15px 24px}
+.auth-submit[disabled]{opacity:.65;cursor:wait;transform:none!important;box-shadow:none}
+.auth-switch{text-align:center;color:#8e9cc4;font-size:13px;margin:18px 0 0}
+.auth-switch button{border:0;background:none;padding:0;color:#8fb4ff;font:inherit;font-weight:800;cursor:pointer}
+.auth-switch button:hover{color:#cfe0ff}
+.auth-note{display:flex;align-items:center;gap:8px;color:#6f7da6;font-size:11.5px;line-height:1.4;margin:22px 0 0;padding-top:16px;border-top:1px solid rgba(120,150,255,.12)}
+.auth-note .ic{width:14px;height:14px;flex-shrink:0;color:#5f83c9}
+.pw-meter{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px}
+.pw-meter i{height:3px;border-radius:99px;background:rgba(120,150,255,.16);transition:background .25s}
+.pw-meter[data-score="1"] i:nth-child(-n+1){background:#ff7b8f}
+.pw-meter[data-score="2"] i:nth-child(-n+2){background:#ffc46b}
+.pw-meter[data-score="3"] i:nth-child(-n+3){background:#7fd0ff}
+.pw-meter[data-score="4"] i{background:#46e0b0}
+.pw-hint{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#6f7da6;margin-top:5px}
+.pw-hint.warn{color:#ffb3bf}
+.pw-hint.ok{color:#8ff0d0}
+
+/* panel */
+.dash{position:fixed;inset:0;z-index:90;display:none;overflow-y:auto;background:
+  radial-gradient(1200px 600px at 12% -12%,rgba(34,211,238,.1),transparent 58%),
+  radial-gradient(1000px 760px at 106% 1%,rgba(124,77,255,.14),transparent 58%),
+  #040716;color:var(--tx)}
+.dash.open{display:block;animation:vxFade .2s ease both}
+.dash-shell{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100dvh}
+.dash-side{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:28px;padding:24px 18px 22px;border-right:1px solid rgba(120,150,255,.12);background:rgba(5,9,26,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:4}
+.dash-brand{display:flex;align-items:center;gap:11px;padding:2px 8px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.dash-brand .vx-v{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(34,211,238,.18),rgba(124,77,255,.24));border:1px solid rgba(120,180,255,.36);flex-shrink:0}
+.dash-brand .vx-v span{font-size:21px;font-weight:800;font-style:italic;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash-brand small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.22em;color:#6f7da6;text-transform:uppercase;margin-top:2px}
+.dash-nav{display:flex;flex-direction:column;gap:4px}
+.dash-nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border-radius:12px;border:1px solid transparent;background:none;color:#93a1c9;font:600 14px/1 'Manrope',system-ui,sans-serif;text-align:left;cursor:pointer;transition:color .18s,background .18s,border-color .18s}
+.dash-nav button .ic{width:18px;height:18px;flex-shrink:0}
+.dash-nav button:hover{color:#eaf0ff;background:rgba(47,123,255,.08)}
+.dash-nav button.on{color:#fff;background:linear-gradient(90deg,rgba(47,123,255,.2),rgba(124,77,255,.1));border-color:rgba(80,140,255,.26);box-shadow:0 0 24px rgba(47,123,255,.1)}
+.dash-nav button.on .ic{color:#67e8f9}
+.dash-side-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid rgba(120,150,255,.12)}
+.dash-side-foot a,.dash-side-foot button{display:flex;align-items:center;gap:11px;padding:9px 13px;border-radius:11px;border:1px solid transparent;background:none;color:#8492ba;font:600 13px/1 'Manrope',system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:left;transition:color .18s,background .18s}
+.dash-side-foot a:hover,.dash-side-foot button:hover{color:#eaf0ff;background:rgba(255,255,255,.04)}
+.dash-side-foot .ic{width:16px;height:16px}
+.dash-body{display:flex;flex-direction:column;min-width:0;min-height:100dvh}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 34px;border-bottom:1px solid rgba(120,150,255,.1);background:rgba(5,9,26,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0;z-index:3}
+.dash-top-left{display:flex;align-items:center;gap:12px;min-width:0}
+.dash-top-user{display:flex;align-items:center;gap:11px;min-width:0}
+.dash-top-user .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#02101f;font-weight:800;font-size:14px;flex-shrink:0}
+.dash-top-user div{display:flex;flex-direction:column;min-width:0}
+.dash-top-user b{font-size:13.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-top-user span{font-size:11.5px;color:#7f8db5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.dash-top-actions{display:flex;align-items:center;gap:8px}
+.dash-top-actions .logout-top{display:none}
+.dash-main{width:100%;max-width:1180px;margin:0 auto;padding:32px 40px 70px;flex:1}
+.dash-section{display:none}
+.dash-section.on{display:block;animation:vxUp .32s cubic-bezier(.2,.9,.25,1) both}
+.dash-head{margin-bottom:26px}
+.dash-kicker{color:#7f8dff;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;margin-bottom:10px}
+.dash-head h1{font-size:clamp(30px,4vw,46px);line-height:1.04;letter-spacing:-.045em;font-weight:800;margin:0;background:linear-gradient(180deg,#fff,#c9d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash-head h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash-head p{color:#8e9cc4;font-size:14.5px;line-height:1.55;margin:10px 0 0;max-width:640px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.stat-card{display:flex;align-items:center;gap:14px;padding:18px 19px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,rgba(14,22,52,.72),rgba(7,11,30,.82));min-width:0}
+.stat-card .stat-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(47,123,255,.14);border:1px solid rgba(80,140,255,.22);color:#8fd8ff;flex-shrink:0}
+.stat-card .stat-ic .ic{width:20px;height:20px}
+.stat-card div{display:flex;flex-direction:column;min-width:0}
+.stat-card small{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7f8db5}
+.stat-card b{font-size:19px;line-height:1.25;letter-spacing:-.02em;margin:3px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-card span{font-size:11.5px;color:#7f8db5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-card.good .stat-ic{color:#7dffcf;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.24)}
+.stat-card.warn .stat-ic{color:#ffd28a;background:rgba(255,190,90,.1);border-color:rgba(255,190,90,.24)}
+.stat-card.bad .stat-ic{color:#ff9fb1;background:rgba(255,77,109,.1);border-color:rgba(255,77,109,.24)}
+.dash-grid-2{display:grid;grid-template-columns:1.12fr .88fr;gap:16px}
+.panel{position:relative;padding:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(14,22,52,.7),rgba(7,11,30,.84));min-width:0}
+.panel.top{overflow:hidden}
+.panel.top::after{content:"";position:absolute;width:240px;height:240px;right:-110px;top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(47,123,255,.22),transparent 66%);pointer-events:none}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.panel-head h2{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0}
+.panel-head p{font-size:12px;color:#7f8db5;margin:0}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;border:1px solid rgba(120,150,255,.24);background:rgba(120,150,255,.08);color:#a9b7dd;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.chip.good{color:#7dffcf;border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.09)}
+.chip.warn{color:#ffd28a;border-color:rgba(255,190,90,.3);background:rgba(255,190,90,.09)}
+.chip.bad{color:#ff9fb1;border-color:rgba(255,77,109,.3);background:rgba(255,77,109,.09)}
+.chip.mute{color:#93a1c9}
+.license-main{display:flex;align-items:center;gap:15px;padding:16px;border-radius:17px;border:1px dashed rgba(120,150,255,.24);background:rgba(4,8,22,.36);margin-bottom:16px}
+.license-main.linked{border-style:solid;border-color:rgba(52,211,153,.22);background:rgba(52,211,153,.045)}
+.license-main.warn{border-style:solid;border-color:rgba(255,190,90,.24);background:rgba(255,190,90,.04)}
+.license-main.bad{border-style:solid;border-color:rgba(255,77,109,.24);background:rgba(255,77,109,.04)}
+.license-main .key-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(47,123,255,.14);border:1px solid rgba(80,140,255,.24);color:#9ad8ff;flex-shrink:0}
+.license-main .key-ic .ic{width:21px;height:21px}
+.license-main .license-txt{min-width:0;flex:1}
+.license-main .license-txt b{display:block;font-size:15.5px;letter-spacing:.01em;word-break:break-all;line-height:1.35}
+.license-main .license-txt span{display:block;font-size:12px;color:#8492ba;margin-top:3px}
+.license-bar{height:5px;border-radius:99px;background:rgba(120,150,255,.14);overflow:hidden;margin:2px 0 6px}
+.license-bar i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .5s ease}
+.license-bar.warn i{background:linear-gradient(90deg,#ffc46b,#ff8f6b)}
+.license-bar.bad i{background:linear-gradient(90deg,#ff6b8a,#ff4d6d)}
+.license-meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#7f8db5;margin-bottom:16px}
+.quick-list{display:flex;flex-direction:column;gap:8px}
+.quick-link{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:13px;border:1px solid rgba(120,150,255,.12);background:rgba(4,8,22,.3);color:#d5e0ff;font-size:13.5px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,transform .18s;width:100%;font-family:inherit}
+.quick-link:hover{background:rgba(47,123,255,.1);border-color:rgba(80,140,255,.32);transform:translateX(2px)}
+.quick-link .ic{width:17px;height:17px;color:#8fd8ff;flex-shrink:0}
+.quick-link span{flex:1;min-width:0}
+.quick-link .ic.ar{width:14px;height:14px;color:#6f7da6}
+.btn.ghost{background:rgba(47,123,255,.08);border-color:rgba(120,150,255,.28);box-shadow:none}
+.btn.ghost:hover{background:rgba(47,123,255,.16);box-shadow:0 8px 30px rgba(47,123,255,.18)}
+.btn.sm{padding:11px 17px;font-size:13px;border-radius:12px}
+.btn.danger{background:rgba(255,77,109,.1);border-color:rgba(255,77,109,.35);color:#ffb3bf;box-shadow:none}
+.btn.danger:hover{background:rgba(255,77,109,.18);box-shadow:0 8px 30px rgba(255,77,109,.15)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none!important;box-shadow:none}
+
+/* license form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-grid .field.full{grid-column:1/-1}
+.license-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.key-input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;letter-spacing:.06em;font-size:14px!important;text-transform:uppercase}
+.license-status{display:flex;align-items:flex-start;gap:13px;padding:16px 17px;border-radius:16px;border:1px solid var(--line);background:rgba(4,8,22,.36);margin-top:16px}
+.license-status .ic{width:20px;height:20px;flex-shrink:0;margin-top:1px}
+.license-status div{min-width:0}
+.license-status b{display:block;font-size:14px;margin-bottom:3px}
+.license-status p{font-size:12.5px;color:#93a1c9;line-height:1.5;margin:0}
+.license-status.good{border-color:rgba(52,211,153,.26);background:rgba(52,211,153,.05)}
+.license-status.good .ic{color:#7dffcf}
+.license-status.warn{border-color:rgba(255,190,90,.26);background:rgba(255,190,90,.05)}
+.license-status.warn .ic{color:#ffd28a}
+.license-status.bad{border-color:rgba(255,77,109,.26);background:rgba(255,77,109,.05)}
+.license-status.bad .ic{color:#ff9fb1}
+.license-status.info{border-color:rgba(80,140,255,.26);background:rgba(47,123,255,.05)}
+.license-status.info .ic{color:#8fd8ff}
+.policy-panel{margin-top:16px}
+.policy-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(120,150,255,.1);font-size:13px}
+.policy-row:last-of-type{border-bottom:0;padding-bottom:4px}
+.policy-row span{color:#8492ba}
+.policy-row b{font-weight:700;text-align:right;font-size:12.5px;color:#d5e0ff;display:flex;align-items:center;gap:7px}
+.policy-row b .dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.policy-panel .small{font-size:11.5px;line-height:1.55;margin:10px 0 0;color:#6f7da6}
+
+/* downloads */
+.dl-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-bottom:16px}
+.dl-cta{position:relative;overflow:hidden;padding:30px}
+.dl-cta::before{content:"";position:absolute;width:320px;height:320px;right:-140px;top:-150px;border-radius:50%;background:radial-gradient(circle,rgba(47,123,255,.3),transparent 65%);pointer-events:none}
+.dl-cta h2{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.04em;line-height:1.05;margin:12px 0 10px;font-weight:800}
+.dl-cta h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dl-cta p{color:#93a1c9;font-size:13.5px;line-height:1.55;max-width:420px;margin:0 0 20px}
+.dl-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.08);color:#7fe9f7;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.dl-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.dl-meta{display:grid;gap:0}
+.meta-row{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid rgba(120,150,255,.1)}
+.meta-row:first-child{padding-top:0}
+.meta-row:last-child{border-bottom:0;padding-bottom:0}
+.meta-row small{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7f8db5}
+.meta-row b{font-size:13px;font-weight:700;color:#eaf0ff}
+.hash-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;color:#a9c8ff;font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer;text-align:left;word-break:break-all}
+.hash-btn:hover{color:#fff}
+.hash-btn .ic{width:14px;height:14px;flex-shrink:0}
+.dl-note{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px solid rgba(120,150,255,.14);background:rgba(4,8,22,.3);color:#8492ba;font-size:12px;line-height:1.55;margin-top:16px}
+.dl-note .ic{width:16px;height:16px;flex-shrink:0;color:#8fd8ff;margin-top:1px}
+
+/* account */
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.account-grid .panel.full{grid-column:1/-1}
+.danger-zone{border-color:rgba(255,77,109,.22);background:linear-gradient(160deg,rgba(255,77,109,.05),rgba(7,11,30,.84))}
+.danger-zone .panel-head h2{color:#ffb3bf}
+.danger-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.danger-row p{font-size:12.5px;color:#8492ba;line-height:1.55;margin:0;max-width:520px}
+.account-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1px solid rgba(120,150,255,.14);background:rgba(47,123,255,.05);color:#8492ba;font-size:12px;line-height:1.55;margin-top:14px}
+.account-note .ic{width:16px;height:16px;flex-shrink:0;color:#8fd8ff;margin-top:1px}
+
+/* toasts */
+.vx-toasts{position:fixed;top:20px;right:20px;z-index:120;display:flex;flex-direction:column;gap:9px;width:min(360px,calc(100vw - 40px));pointer-events:none}
+.vx-toast{pointer-events:auto;display:flex;align-items:flex-start;gap:11px;padding:13px 14px;border-radius:14px;border:1px solid rgba(120,150,255,.25);background:rgba(7,13,32,.94);backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45);color:#eaf0ff;font-size:13px;line-height:1.45;animation:vxToast .3s cubic-bezier(.2,.9,.25,1) both}
+.vx-toast.leaving{animation:vxToastOut .25s ease both}
+.vx-toast .ic{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+.vx-toast.good{border-color:rgba(52,211,153,.32)}
+.vx-toast.good .ic{color:#7dffcf}
+.vx-toast.bad{border-color:rgba(255,77,109,.32)}
+.vx-toast.bad .ic{color:#ff9fb1}
+.vx-toast.info .ic{color:#8fd8ff}
+.vx-toast div{min-width:0}
+.vx-toast b{display:block;font-size:12.5px;margin-bottom:1px}
+.vx-toast span{color:#a9b7dd;font-size:12px}
+
+@keyframes vxFade{from{opacity:0}to{opacity:1}}
+@keyframes vxPop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes vxUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes vxToast{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes vxToastOut{from{opacity:1;transform:none}to{opacity:0;transform:translateX(18px)}}
+
+@media(max-width:1100px){
+  .dash-main{padding:28px 28px 60px}
+  .dash-grid-2,.dl-hero,.account-grid{grid-template-columns:1fr}
+  .account-grid .panel.full{grid-column:auto}
+}
+@media(max-width:980px){
+  .vx-modal{padding:16px}
+  .auth-card{grid-template-columns:1fr;max-height:calc(100dvh - 32px)}
+  .auth-side{display:none}
+  .auth-panel{padding:30px 26px 26px}
+  .auth-tabs{margin-right:0}
+  .dash-shell{display:block}
+  .dash-side{height:auto;min-height:0;position:sticky;top:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-right:0;border-bottom:1px solid rgba(120,150,255,.12);background:rgba(4,7,22,.92)}
+  .dash-brand{padding:0;flex:0 0 auto}
+  .dash-brand .vx-v{width:32px;height:32px;border-radius:9px}
+  .dash-brand .vx-v span{font-size:18px}
+  .dash-brand .brand-txt{display:none}
+  .dash-nav{flex:1;flex-direction:row;overflow-x:auto;gap:3px;scrollbar-width:none}
+  .dash-nav::-webkit-scrollbar{display:none}
+  .dash-nav button{padding:8px 10px;font-size:12.5px;white-space:nowrap;width:auto}
+  .dash-nav button .ic{width:15px;height:15px}
+  .dash-side-foot{display:none}
+  .dash-body{min-height:0}
+  .dash-top{padding:12px 16px}
+  .dash-top-user .avatar{width:33px;height:33px;font-size:12px}
+  .dash-top-user span{max-width:150px}
+  .dash-top-actions .logout-top{display:grid}
+  .dash-main{padding:24px 18px 60px}
+  .dash-head{margin-bottom:20px}
+  .stat-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .nav-actions .join{display:none}
+  .auth-chip{padding-right:12px}
+}
+@media(max-width:560px){
+  .auth-chip .chip-label{display:none}
+  .auth-chip{padding:0 7px;height:40px}
+  .auth-panel{padding:26px 18px 22px}
+  .auth-tabs button{padding:9px 12px;font-size:12.5px}
+  .vx-toasts{right:12px;top:12px;width:calc(100vw - 24px)}
+  .dash-top-user span{display:none}
+  .stat-card{padding:15px}
+  .panel{padding:19px}
+  .dl-cta{padding:22px}
+  .dash-nav button span{display:none}
+  .dash-nav button{padding:9px}
+  .dash-nav button .ic{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vx-modal,.auth-card,.dash.open,.dash-section.on,.vx-toast{animation:none!important}
+  .auth-card{transition:none}
+}
 </style>
 </head>
 <body>
@@ -124,6 +437,18 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:rgba(5,8,24,
 <symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
 <symbol id="dc" viewBox="0 0 24 24"><path d="M20.3 5.4A17.5 17.5 0 0 0 15.9 4c-.2.4-.5.9-.6 1.3a16 16 0 0 0-4.6 0A9 9 0 0 0 10 4a17.600 17.600 0 0 0-4.400 1.400C2.900 9 2.200 12.600 2.500 16a17.900 17.900 0 0 0 4.900 2.400c.4-.5.7-1 1-1.600a11 11 0 0 1-1.700-.8l.4-.3a12.600 12.600 0 0 0 9.800 0l.4.3c-.5.3-1.100.6-1.700.8.3.6.6 1.100 1 1.600a17.900 17.900 0 0 0 4.900-2.400c.4-3.900-.6-7.500-2.700-10.600zM9.700 13.800c-.8 0-1.500-.8-1.500-1.700 0-1 .7-1.700 1.500-1.700s1.500.8 1.500 1.700c0 1-.7 1.700-1.500 1.700zm4.600 0c-.8 0-1.500-.8-1.500-1.700 0-1 .7-1.700 1.500-1.700s1.500.8 1.500 1.700c0 1-.7 1.700-1.500 1.700z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/></symbol>
+<symbol id="logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.2 17.2 0 0 1-3 3.9M6.6 6.6C4 8.3 2 12 2 12s3.5 7 10 7a10.8 10.8 0 0 0 4.4-.9"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+<symbol id="arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
 </svg>
 
 <header>
@@ -136,8 +461,14 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:rgba(5,8,24,
     <a href="#soporte"><svg class="ic"><use href="#help"/></svg>Soporte</a>
     <a href="#acerca"><svg class="ic"><use href="#info"/></svg>Acerca de</a>
   </div>
-  <a class="join" href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener"><svg class="ic f"><use href="#dc"/></svg>Únete a nuestra comunidad<svg class="ic"><use href="#ar"/></svg></a>
-  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg class="ic"><use href="#grid"/></svg></button>
+  <div class="nav-actions">
+    <button class="auth-chip" id="navAuth" type="button" aria-label="Entrar">
+      <span class="chip-ic" id="navAuthIcon" aria-hidden="true"><svg class="ic"><use href="#user"/></svg></span>
+      <span class="chip-label" id="navAuthLabel">Entrar</span>
+    </button>
+    <a class="join" href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener"><svg class="ic f"><use href="#dc"/></svg>Únete a nuestra comunidad<svg class="ic"><use href="#ar"/></svg></a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg class="ic"><use href="#grid"/></svg></button>
+  </div>
 </nav>
 </header>
 
@@ -156,10 +487,10 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:rgba(5,8,24,
 </section>
 
 <div class="minis">
-  <a class="mini c1" href="#funciones"><svg class="ic f"><use href="#bolt"/></svg><h3>Wordpads</h3><p>Perfiles locales para tus juegos y aplicaciones.</p><span class="go"><svg class="ic"><use href="#ar"/></svg></span></a>
-  <a class="mini c2" href="#funciones"><svg class="ic"><use href="#layers"/></svg><h3>Cola de Orbs</h3><p>Organiza tus tareas en una cola.</p><span class="go"><svg class="ic"><use href="#ar"/></svg></span></a>
-  <a class="mini c3" href="#funciones"><svg class="ic"><use href="#gear"/></svg><h3>Configuración</h3><p>Personaliza Voltrix a tu gusto.</p><span class="go"><svg class="ic"><use href="#ar"/></svg></span></a>
-  <a class="mini c4" href="#acerca"><svg class="ic"><use href="#info"/></svg><h3>Acerca de</h3><p>Conoce más sobre Voltrix.</p><span class="go"><svg class="ic"><use href="#ar"/></svg></span></a>
+  <a class="mini c1" href="#funciones"><svg class="ic f"><use href="#bolt"/></svg><span class="mini-title">Wordpads</span><p>Perfiles locales para tus juegos y aplicaciones.</p><span class="go"><svg class="ic"><use href="#ar"/></svg></span></a>
+  <a class="mini c2" href="#funciones"><svg class="ic"><use href="#layers"/></svg><span class="mini-title">Cola de Orbs</span><p>Organiza tus tareas en una cola.</p><span class="go"><svg class="ic"><use href="#ar"/></svg></span></a>
+  <a class="mini c3" href="#funciones"><svg class="ic"><use href="#gear"/></svg><span class="mini-title">Configuración</span><p>Personaliza Voltrix a tu gusto.</p><span class="go"><svg class="ic"><use href="#ar"/></svg></span></a>
+  <a class="mini c4" href="#acerca"><svg class="ic"><use href="#info"/></svg><span class="mini-title">Acerca de</span><p>Conoce más sobre Voltrix.</p><span class="go"><svg class="ic"><use href="#ar"/></svg></span></a>
 </div>
 
 <section id="funciones" class="s">
@@ -179,14 +510,15 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:rgba(5,8,24,
   <h2 class="rv">Descarga Voltrix</h2>
   <div class="dl">
     <div class="box rv">
-      <div class="row"><span>Versión</span><b>2.0</b></div>
+      <div class="row"><span>Versión</span><b>3.0</b></div>
+      <div class="row"><span>Tamaño</span><b>17,59 MB</b></div>
       <div class="row"><span>Sistema operativo</span><b>Windows</b></div>
-      <div class="row"><span>Instalador</span><b>.exe</b></div>
       <div class="row"><span>Requisitos mínimos</span><b>Windows 10 (22H2) o Windows 11</b></div>
     </div>
     <div class="box dlbox rv">
       <a class="btn p" id="dlBtn" href="#descargas"><svg class="ic"><use href="#dl"/></svg><span id="dlTxt">Descargar Voltrix</span></a>
       <p class="small" id="dlNote"></p>
+      <p class="small">¿Ya tienes una key? <button class="linklike" id="dlAccount" type="button">Entra y vincúlala</button></p>
     </div>
   </div>
 </section>
@@ -219,6 +551,291 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:rgba(5,8,24,
 </div>
 </footer>
 
+<!-- ===================== Acceso / registro ===================== -->
+<div class="vx-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
+  <div class="vx-backdrop" data-close-auth></div>
+  <div class="auth-card">
+    <aside class="auth-side">
+      <div class="auth-logo"><span class="vx-v"><span>V</span></span>Voltrix</div>
+      <div>
+        <p class="auth-kicker">Cuenta Voltrix</p>
+        <h2>Tu Voltrix,<br><span>siempre a mano.</span></h2>
+        <p>Entra para guardar tu licencia, consultar su caducidad y descargar la última versión verificada.</p>
+        <ul class="auth-perks">
+          <li><svg class="ic"><use href="#check"/></svg>Licencia y caducidad de un vistazo</li>
+          <li><svg class="ic"><use href="#check"/></svg>Descarga oficial con SHA-256</li>
+          <li><svg class="ic"><use href="#check"/></svg>Acceso directo a la comunidad</li>
+        </ul>
+      </div>
+      <p class="auth-foot">Innovación. En tus manos.</p>
+    </aside>
+    <div class="auth-panel">
+      <button class="icon-btn auth-close" type="button" data-close-auth aria-label="Cerrar"><svg class="ic"><use href="#x"/></svg></button>
+      <div class="auth-tabs" role="tablist" aria-label="Acceso">
+        <button type="button" class="on" data-auth-tab="login" role="tab" aria-selected="true">Entrar</button>
+        <button type="button" data-auth-tab="register" role="tab" aria-selected="false">Crear cuenta</button>
+      </div>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <h2 id="authTitle">Bienvenido de vuelta</h2>
+        <p class="auth-sub">Entra para ver el estado de tu licencia y tus descargas.</p>
+        <label class="field" for="loginId">Correo o usuario
+          <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="tu@correo.com" required>
+        </label>
+        <label class="field" for="loginPass">Contraseña
+          <span class="field-wrap">
+            <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+            <button class="eye" type="button" data-eye="loginPass" aria-label="Mostrar contraseña"><svg class="ic"><use href="#eye"/></svg></button>
+          </span>
+        </label>
+        <div class="auth-row">
+          <label class="check"><input type="checkbox" id="remember"> Recordarme</label>
+          <button class="linklike" type="button" id="forgotBtn">¿Olvidaste tu contraseña?</button>
+        </div>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button class="btn p auth-submit" id="loginSubmit" type="submit">Entrar</button>
+        <p class="auth-switch">¿No tienes cuenta? <button type="button" data-auth-go="register">Créala gratis</button></p>
+      </form>
+
+      <form class="auth-form" id="registerForm" novalidate hidden>
+        <h2>Créate una cuenta</h2>
+        <p class="auth-sub">Guarda tu key, consulta su caducidad y descarga Voltrix desde un solo sitio.</p>
+        <label class="field" for="regName">Nombre
+          <input id="regName" name="regName" type="text" autocomplete="nickname" placeholder="Cómo te llamas" maxlength="20" required>
+        </label>
+        <label class="field" for="regEmail">Correo
+          <input id="regEmail" name="regEmail" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+        </label>
+        <label class="field" for="regPass">Contraseña
+          <span class="field-wrap">
+            <input id="regPass" name="regPass" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
+            <button class="eye" type="button" data-eye="regPass" aria-label="Mostrar contraseña"><svg class="ic"><use href="#eye"/></svg></button>
+          </span>
+          <span class="pw-meter" id="pwMeter" data-score="0" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="pw-hint" id="pwHint">Usa al menos 8 caracteres, una letra y un número.</span>
+        </label>
+        <label class="field" for="regPass2">Repite la contraseña
+          <span class="field-wrap">
+            <input id="regPass2" name="regPass2" type="password" autocomplete="new-password" placeholder="Otra vez" required>
+            <button class="eye" type="button" data-eye="regPass2" aria-label="Mostrar contraseña"><svg class="ic"><use href="#eye"/></svg></button>
+          </span>
+        </label>
+        <label class="check" style="margin:0 0 4px;align-items:flex-start">
+          <input type="checkbox" id="regTerms" style="margin-top:2px">
+          <span>Acepto las <button type="button" class="linklike" id="termsBtn">normas de la comunidad</button> y el uso responsable de Voltrix.</span>
+        </label>
+        <p class="form-error" id="regError" role="alert"></p>
+        <button class="btn p auth-submit" id="regSubmit" type="submit">Crear cuenta</button>
+        <p class="auth-switch">¿Ya tienes cuenta? <button type="button" data-auth-go="login">Entra aquí</button></p>
+      </form>
+
+      <p class="auth-note"><svg class="ic"><use href="#shield"/></svg><span>Cuenta local: tus datos se guardan solo en este navegador.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Panel de cuenta ===================== -->
+<div class="dash" id="dash" aria-hidden="true">
+  <div class="dash-shell">
+    <aside class="dash-side">
+      <a class="dash-brand" href="#" id="dashBrand" aria-label="Voltrix">
+        <span class="vx-v"><span>V</span></span>
+        <span class="brand-txt">Voltrix<small>Panel de cuenta</small></span>
+      </a>
+      <nav class="dash-nav" aria-label="Panel de cuenta">
+        <button type="button" class="on" data-dash="resumen" aria-label="Resumen"><svg class="ic"><use href="#grid"/></svg><span>Resumen</span></button>
+        <button type="button" data-dash="licencia" aria-label="Mi licencia"><svg class="ic"><use href="#key"/></svg><span>Mi licencia</span></button>
+        <button type="button" data-dash="descargas" aria-label="Descargas"><svg class="ic"><use href="#dl"/></svg><span>Descargas</span></button>
+        <button type="button" data-dash="cuenta" aria-label="Cuenta"><svg class="ic"><use href="#user"/></svg><span>Cuenta</span></button>
+      </nav>
+      <div class="dash-side-foot">
+        <a href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener"><svg class="ic"><use href="#dc"/></svg>Comunidad</a>
+        <button type="button" id="dashLogout"><svg class="ic"><use href="#logout"/></svg>Cerrar sesión</button>
+      </div>
+    </aside>
+    <div class="dash-body">
+      <header class="dash-top">
+        <div class="dash-top-left">
+          <button class="icon-btn" type="button" id="dashExit" aria-label="Volver al sitio"><svg class="ic"><use href="#arrow-left"/></svg></button>
+          <div class="dash-top-user">
+            <span class="avatar" id="dashAvatar">V</span>
+            <div><b id="dashTopName">—</b><span id="dashTopMail">—</span></div>
+          </div>
+        </div>
+        <div class="dash-top-actions">
+          <button class="icon-btn logout-top" type="button" id="dashLogoutTop" aria-label="Cerrar sesión"><svg class="ic"><use href="#logout"/></svg></button>
+        </div>
+      </header>
+      <main class="dash-main">
+
+        <section class="dash-section on" id="dash-resumen">
+          <div class="dash-head">
+            <p class="dash-kicker">Resumen</p>
+            <h1>Hola, <em id="helloName">—</em></h1>
+            <p>Este es el estado de tu cuenta y de tu licencia de Voltrix.</p>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card" id="statLicCard">
+              <span class="stat-ic"><svg class="ic"><use href="#key"/></svg></span>
+              <div><small>Licencia</small><b id="statLicense">Sin vincular</b><span id="statLicenseSub">Vincula tu key</span></div>
+            </article>
+            <article class="stat-card" id="statDaysCard">
+              <span class="stat-ic"><svg class="ic"><use href="#clock"/></svg></span>
+              <div><small>Días restantes</small><b id="statDays">—</b><span id="statDaysSub">Sin caducidad</span></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-ic"><svg class="ic"><use href="#dl"/></svg></span>
+              <div><small>Versión</small><b>3.0</b><span>Windows 10 (22H2) / 11</span></div>
+            </article>
+          </div>
+          <div class="dash-grid-2">
+            <article class="panel top">
+              <div class="panel-head"><h2>Tu licencia</h2><span class="chip mute" id="summaryChip">Sin vincular</span></div>
+              <div class="license-main" id="summaryKeyBox">
+                <span class="key-ic"><svg class="ic"><use href="#key"/></svg></span>
+                <div class="license-txt"><b id="summaryKey">Sin vincular</b><span id="summaryKeySub">Aún no has vinculado ninguna key.</span></div>
+              </div>
+              <div class="license-bar" id="summaryBar"><i id="summaryBarFill" style="width:0%"></i></div>
+              <div class="license-meta"><span id="summaryExpiry">—</span><span id="summaryPlan">—</span></div>
+              <button class="btn ghost sm" type="button" data-go-dash="licencia" id="summaryBtn">Vincular key</button>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>Acciones rápidas</h2></div>
+              <div class="quick-list">
+                <a class="quick-link" id="quickDownload" href="https://github.com/elowency/Voltrix/releases/latest/download/Voltrix.exe" target="_blank" rel="noopener"><svg class="ic"><use href="#dl"/></svg><span>Descargar Voltrix 3.0</span><svg class="ic ar"><use href="#ar"/></svg></a>
+                <button class="quick-link" type="button" data-go-dash="licencia"><svg class="ic"><use href="#key"/></svg><span>Vincular o revisar mi key</span><svg class="ic ar"><use href="#ar"/></svg></button>
+                <a class="quick-link" href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener"><svg class="ic"><use href="#dc"/></svg><span>Entrar al Discord</span><svg class="ic ar"><use href="#ar"/></svg></a>
+                <button class="quick-link" type="button" id="quickLogout"><svg class="ic"><use href="#logout"/></svg><span>Cerrar sesión</span><svg class="ic ar"><use href="#ar"/></svg></button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dash-section" id="dash-licencia">
+          <div class="dash-head">
+            <p class="dash-kicker">Mi licencia</p>
+            <h1>Tu key, <em>en orden.</em></h1>
+            <p>Vincula la key que recibiste en Discord. Comprobamos su estado contra la política firmada de Voltrix.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Vincular una key</h2><span class="chip mute" id="licenseChip">Sin vincular</span></div>
+            <form id="licenseForm" novalidate>
+              <label class="field" for="licenseInput">Key de Voltrix
+                <span class="field-wrap"><input class="key-input" id="licenseInput" type="text" placeholder="VLX-XXXX-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="29" required></span>
+              </label>
+              <p class="form-error" id="licenseError" role="alert"></p>
+              <div class="license-actions">
+                <button class="btn p sm" id="licenseSubmit" type="submit">Verificar y vincular</button>
+                <button class="btn ghost sm" id="licensePaste" type="button">Pegar</button>
+                <button class="btn ghost sm" id="licenseRemove" type="button" hidden>Desvincular</button>
+              </div>
+            </form>
+            <div class="license-status info" id="licenseStatus">
+              <svg class="ic"><use href="#shield"/></svg>
+              <div><b>Comprobación firmada</b><p>La política se verifica con la firma pública de Voltrix cuando el navegador lo permite.</p></div>
+            </div>
+          </div>
+          <div class="panel policy-panel">
+            <div class="panel-head"><h2>Estado de la política</h2><button class="linklike" id="policyRefresh" type="button" style="font-size:12px">Volver a comprobar</button></div>
+            <div class="policy-row"><span>Política</span><b id="policyStatus"><span class="dot"></span>Sin comprobar</b></div>
+            <div class="policy-row"><span>Emitida</span><b id="policyIssued">—</b></div>
+            <div class="policy-row"><span>Última comprobación</span><b id="policyChecked">—</b></div>
+            <p class="small">La key se guarda solo en este navegador. Para usar Voltrix no hace falta tener la web abierta: la aplicación valida la licencia por su cuenta.</p>
+          </div>
+        </section>
+
+        <section class="dash-section" id="dash-descargas">
+          <div class="dash-head">
+            <p class="dash-kicker">Descargas</p>
+            <h1>La última <em>versión.</em></h1>
+            <p>Descarga oficial de Voltrix. Solo se distribuye el ejecutable; el panel interno no se comparte.</p>
+          </div>
+          <div class="dl-hero">
+            <article class="panel dl-cta">
+              <span class="dl-badge">Última versión</span>
+              <h2>Voltrix <span>3.0</span></h2>
+              <p>Windows 10 (22H2) y Windows 11. Instalador <b>.exe</b> autosuficiente, sin dependencias.</p>
+              <div class="dl-actions">
+                <a class="btn p" id="dashDownload" href="https://github.com/elowency/Voltrix/releases/latest/download/Voltrix.exe" target="_blank" rel="noopener"><svg class="ic"><use href="#dl"/></svg>Descargar .exe</a>
+                <a class="btn ghost" href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener"><svg class="ic"><use href="#help"/></svg>Soporte</a>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>Detalles del build</h2></div>
+              <div class="dl-meta">
+                <div class="meta-row"><small>Tamaño</small><b>18.445.237 bytes · 17,59 MB</b></div>
+                <div class="meta-row"><small>SHA-256</small><button class="hash-btn" id="copyHash" type="button"><span id="hashText">4A550506…4688A10</span><svg class="ic"><use href="#copy"/></svg></button></div>
+                <div class="meta-row"><small>Versión</small><b>3.0 · Diciembre 2026</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="dl-note"><svg class="ic"><use href="#info"/></svg><span>Verifica el hash después de descargar. Voltrix incluye actualizaciones y licencias firmadas; no necesitas nada más.</span></div>
+        </section>
+
+        <section class="dash-section" id="dash-cuenta">
+          <div class="dash-head">
+            <p class="dash-kicker">Cuenta</p>
+            <h1>Tu <em>perfil.</em></h1>
+            <p>Gestiona tus datos de acceso. Todo se guarda en este navegador.</p>
+          </div>
+          <div class="account-grid">
+            <article class="panel">
+              <div class="panel-head"><h2>Datos de la cuenta</h2></div>
+              <form id="profileForm" novalidate>
+                <label class="field" for="profileName">Nombre
+                  <input id="profileName" type="text" autocomplete="nickname" maxlength="20" required>
+                </label>
+                <label class="field" for="profileEmail">Correo
+                  <input id="profileEmail" type="email" autocomplete="email" required>
+                </label>
+                <p class="form-error" id="profileError" role="alert"></p>
+                <button class="btn p sm" id="profileSubmit" type="submit">Guardar cambios</button>
+              </form>
+              <p class="account-note"><svg class="ic"><use href="#shield"/></svg><span id="accountSince">Cuenta creada —.</span></p>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>Contraseña</h2></div>
+              <form id="passwordForm" novalidate>
+                <label class="field" for="currentPass">Contraseña actual
+                  <span class="field-wrap"><input id="currentPass" type="password" autocomplete="current-password" required><button class="eye" type="button" data-eye="currentPass" aria-label="Mostrar contraseña"><svg class="ic"><use href="#eye"/></svg></button></span>
+                </label>
+                <label class="field" for="newPass">Nueva contraseña
+                  <span class="field-wrap"><input id="newPass" type="password" autocomplete="new-password" required><button class="eye" type="button" data-eye="newPass" aria-label="Mostrar contraseña"><svg class="ic"><use href="#eye"/></svg></button></span>
+                </label>
+                <label class="field" for="newPass2">Repite la nueva
+                  <span class="field-wrap"><input id="newPass2" type="password" autocomplete="new-password" required><button class="eye" type="button" data-eye="newPass2" aria-label="Mostrar contraseña"><svg class="ic"><use href="#eye"/></svg></button></span>
+                </label>
+                <p class="form-error" id="passwordError" role="alert"></p>
+                <button class="btn p sm" id="passwordSubmit" type="submit">Cambiar contraseña</button>
+              </form>
+            </article>
+            <article class="panel full danger-zone">
+              <div class="panel-head"><h2>Eliminar cuenta</h2></div>
+              <div class="danger-row">
+                <p>Borra tu cuenta y la key guardada de este navegador. No afecta a tu key real ni a tu instalación de Voltrix.</p>
+                <button class="btn danger sm" id="deleteAccount" type="button">Eliminar cuenta</button>
+              </div>
+              <form id="deleteForm" hidden style="margin-top:16px">
+                <label class="field" for="deletePass">Confirma con tu contraseña
+                  <span class="field-wrap"><input id="deletePass" type="password" autocomplete="current-password" required><button class="eye" type="button" data-eye="deletePass" aria-label="Mostrar contraseña"><svg class="ic"><use href="#eye"/></svg></button></span>
+                </label>
+                <p class="form-error" id="deleteError" role="alert"></p>
+                <div class="license-actions">
+                  <button class="btn danger sm" id="deleteSubmit" type="submit">Sí, eliminar mi cuenta</button>
+                  <button class="btn ghost sm" id="deleteCancel" type="button">Cancelar</button>
+                </div>
+              </form>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<div class="vx-toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
 <script>
 // Pega aquí el link de descarga del instalador .exe cuando lo tengas.
 const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/download/Voltrix.exe";
@@ -245,6 +862,1236 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     items.forEach(function(el){ro.observe(el);});
     setTimeout(function(){items.forEach(function(el){el.classList.remove('pre');});},4000);
   }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     Configuración
+     ============================================================ */
+  var DEFAULTS = {
+    appVersion: "3.0",
+    downloadUrl: "https://github.com/elowency/Voltrix/releases/latest/download/Voltrix.exe",
+    discordUrl: "https://discord.gg/Nr7tj3M26z",
+    policyUrls: [
+      "https://cdn.jsdelivr.net/gh/elowency/voltrix-license@main/license_policy.json",
+      "https://raw.githubusercontent.com/elowency/voltrix-license/main/license_policy.json"
+    ],
+    policyPublicKey: "3lTzchu9Ynkr1pthcj0iujNVE36hhdYp6cSXd9h3-tU",
+    build: {
+      version: "3.0",
+      size: "18.445.237 bytes",
+      sizeMb: "17,59 MB",
+      sha256: "4A55050606CD0A4CC029DA4900FE5FA0A8337892DAA69D6D6EB9193894688A10"
+    }
+  };
+  var CFG = Object.assign({}, DEFAULTS, window.VOLTRIX_WEB_OVERRIDES || {});
+  CFG.build = Object.assign({}, DEFAULTS.build, (window.VOLTRIX_WEB_OVERRIDES || {}).build || {});
+  window.VOLTRIX_WEB = CFG;
+
+  var ACCOUNTS_KEY = "vx.accounts.v1";
+  var SESSION_KEY = "vx.session.v1";
+  var GUARD_KEY = "vx.guard.v1";
+  var POLICY_KEY = "vx.policy.v1";
+  var LAST_ID_KEY = "vx.lastid.v1";
+  var PBKDF2_ITERATIONS = 210000;
+  var KEY_RE = /^[ABCDEFGHJKMNPQRSTVWXYZ23456789]{20}$/;
+  var enc = new TextEncoder();
+  var dec = new TextDecoder();
+
+  var $ = function(id){ return document.getElementById(id); };
+  var policyState = null;
+  var lastFocus = null;
+
+  /* ============================================================
+     Almacenamiento
+     ============================================================ */
+  function readStore(store, key, fallback){
+    try {
+      var raw = store.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (err) { return fallback; }
+  }
+  function writeStore(store, key, value){
+    try { store.setItem(key, JSON.stringify(value)); return true; }
+    catch (err) { return false; }
+  }
+  function removeStore(store, key){
+    try { store.removeItem(key); } catch (err) {}
+  }
+  var LS = {
+    get: function(key, fallback){ return readStore(localStorage, key, fallback); },
+    set: function(key, value){ return writeStore(localStorage, key, value); },
+    del: function(key){ removeStore(localStorage, key); }
+  };
+  var SS = {
+    get: function(key, fallback){ return readStore(sessionStorage, key, fallback); },
+    set: function(key, value){ return writeStore(sessionStorage, key, value); },
+    del: function(key){ removeStore(sessionStorage, key); }
+  };
+
+  /* ============================================================
+     Utilidades
+     ============================================================ */
+  function cryptoReady(){
+    return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues);
+  }
+  function bytesToB64(bytes){
+    var out = "", chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      out += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(out);
+  }
+  function b64ToBytes(text){
+    var s = String(text || "").replace(/-/g, "+").replace(/_/g, "/");
+    s += "=".repeat((4 - s.length % 4) % 4);
+    var bin = atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function randomHex(size){
+    var bytes = new Uint8Array(size);
+    crypto.getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  async function sha256Hex(text){
+    var digest = await crypto.subtle.digest("SHA-256", enc.encode(text));
+    return Array.prototype.map.call(new Uint8Array(digest), function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  async function derivePassword(password, saltB64, iterations){
+    var material = await crypto.subtle.importKey("raw", enc.encode(password), { name: "PBKDF2" }, false, ["deriveBits"]);
+    var bits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", salt: b64ToBytes(saltB64), iterations: iterations, hash: "SHA-256" },
+      material, 256
+    );
+    return bytesToB64(new Uint8Array(bits));
+  }
+  function safeEqual(a, b){
+    if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
+  }
+  function initials(name){
+    var parts = String(name || "").trim().split(/\s+/).filter(Boolean).slice(0, 2);
+    var out = parts.map(function(p){ return p.charAt(0); }).join("").toUpperCase();
+    return out || "V";
+  }
+  function fmtDate(ts){
+    if (!ts) return "—";
+    try { return new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric" }).format(new Date(ts)); }
+    catch (err) { return new Date(ts).toLocaleDateString(); }
+  }
+  function fmtDateTime(ts){
+    if (!ts) return "—";
+    try { return new Intl.DateTimeFormat("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(ts)); }
+    catch (err) { return new Date(ts).toLocaleString(); }
+  }
+  function daysLeft(expiresAt){
+    if (!expiresAt) return null;
+    return Math.max(0, Math.ceil((expiresAt - Date.now()) / 86400000));
+  }
+  function isEmail(value){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || "").trim());
+  }
+  function validName(value){
+    var name = String(value || "").trim();
+    return /^[\p{L}0-9._ -]{3,20}$/u.test(name) && !/\s{2,}/.test(name);
+  }
+  function passwordProblem(password){
+    if (password.length < 8) return "Usa al menos 8 caracteres.";
+    if (!/[A-Za-z]/.test(password)) return "Incluye al menos una letra.";
+    if (!/[0-9]/.test(password)) return "Incluye al menos un número.";
+    return "";
+  }
+  function scorePassword(password){
+    var score = 0;
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+    if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+    if (/[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) score++;
+    return Math.min(4, score);
+  }
+  function normalizeKey(raw){
+    var clean = String(raw || "").toUpperCase().replace(/[^A-Z2-9]/g, "");
+    if (clean.indexOf("VLX") === 0) clean = clean.slice(3);
+    return KEY_RE.test(clean) ? clean : null;
+  }
+  function maskKey(norm){
+    var groups = norm.match(/.{1,4}/g) || [];
+    if (groups.length !== 5) return "VLX-••••";
+    return "VLX-" + groups[0] + "-••••-••••-" + groups[4];
+  }
+  function shortHash(hash){
+    return hash ? hash.slice(0, 8) + "…" + hash.slice(-8) : "—";
+  }
+  function compareVersions(a, b){
+    var pa = String(a || "0").split(".").map(function(x){ return parseInt(x, 10) || 0; });
+    var pb = String(b || "0").split(".").map(function(x){ return parseInt(x, 10) || 0; });
+    for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+      if ((pa[i] || 0) < (pb[i] || 0)) return -1;
+      if ((pa[i] || 0) > (pb[i] || 0)) return 1;
+    }
+    return 0;
+  }
+  function showError(el, message){
+    if (!el) return;
+    el.textContent = message || "";
+    el.classList.toggle("show", !!message);
+  }
+  function busy(btn, on, label){
+    if (!btn) return;
+    if (on) {
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.textContent = label || "Un momento…";
+      btn.disabled = true;
+    } else {
+      if (btn.dataset.label) btn.textContent = btn.dataset.label;
+      btn.disabled = false;
+    }
+  }
+
+  /* ============================================================
+     Cuentas y sesión
+     ============================================================ */
+  function loadAccounts(){
+    var list = LS.get(ACCOUNTS_KEY, []);
+    return Array.isArray(list) ? list : [];
+  }
+  function saveAccounts(list){
+    if (!LS.set(ACCOUNTS_KEY, list)) throw new Error("No se pudo guardar la cuenta. Revisa el almacenamiento del navegador.");
+  }
+  function findAccountById(id){
+    var list = loadAccounts();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function migrateAccounts(){
+    // Versiones anteriores guardaban la key completa. Se conserva solo la
+    // versión enmascarada y el hash, que bastan para volver a comprobarla.
+    var list = loadAccounts(), changed = false;
+    for (var i = 0; i < list.length; i++) {
+      var license = list[i].license;
+      if (license && license.key && !license.masked) {
+        var norm = normalizeKey(license.key);
+        if (norm) {
+          license.masked = maskKey(norm);
+          delete license.key;
+          changed = true;
+        }
+      }
+    }
+    if (changed) LS.set(ACCOUNTS_KEY, list);
+  }
+  function updateAccount(account){
+    var list = loadAccounts();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === account.id) { list[i] = account; return LS.set(ACCOUNTS_KEY, list); }
+    }
+    return false;
+  }
+  function currentSession(){
+    var session = LS.get(SESSION_KEY, null) || SS.get(SESSION_KEY, null);
+    if (!session || !session.uid || !session.exp) return null;
+    if (Date.now() >= Number(session.exp)) {
+      LS.del(SESSION_KEY);
+      SS.del(SESSION_KEY);
+      return null;
+    }
+    return session;
+  }
+  function getAccount(){
+    var session = currentSession();
+    if (!session) return null;
+    var account = findAccountById(session.uid);
+    if (!account) { clearSession(); return null; }
+    return account;
+  }
+  function clearSession(){
+    LS.del(SESSION_KEY);
+    SS.del(SESSION_KEY);
+  }
+  function startSession(account, remember){
+    clearSession();
+    var session = { uid: account.id, token: randomHex(24), exp: Date.now() + (remember ? 30 : 1) * 86400000 };
+    var target = remember ? LS : SS;
+    if (!target.set(SESSION_KEY, session)) throw new Error("No se pudo iniciar la sesión en este navegador.");
+    LS.set(LAST_ID_KEY, account.email || account.name || "");
+  }
+
+  function guardCheck(){
+    var guard = LS.get(GUARD_KEY, { fails: 0, until: 0 });
+    if (guard.until && Date.now() < guard.until) {
+      throw new Error("Demasiados intentos. Espera " + Math.ceil((guard.until - Date.now()) / 1000) + " s e inténtalo otra vez.");
+    }
+    return guard;
+  }
+  function guardFail(){
+    var guard = LS.get(GUARD_KEY, { fails: 0, until: 0 });
+    guard.fails = (guard.fails || 0) + 1;
+    if (guard.fails >= 5) {
+      guard.fails = 0;
+      guard.until = Date.now() + 60000;
+    }
+    LS.set(GUARD_KEY, guard);
+  }
+  function guardReset(){ LS.del(GUARD_KEY); }
+
+  async function registerAccount(name, email, password){
+    if (!cryptoReady()) throw new Error("Este navegador no permite crear cuentas de forma segura. Abre la web por HTTPS.");
+    var list = loadAccounts();
+    var emailKey = email.trim().toLowerCase();
+    var nameKey = name.trim().toLowerCase();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].emailKey === emailKey) throw new Error("Ya existe una cuenta con ese correo.");
+      if (list[i].nameKey === nameKey) throw new Error("Ese nombre ya está en uso. Elige otro.");
+    }
+    var salt = bytesToB64(crypto.getRandomValues(new Uint8Array(16)));
+    var hash = await derivePassword(password, salt, PBKDF2_ITERATIONS);
+    var account = {
+      id: randomHex(16),
+      name: name.trim(),
+      nameKey: nameKey,
+      email: email.trim(),
+      emailKey: emailKey,
+      salt: salt,
+      hash: hash,
+      iterations: PBKDF2_ITERATIONS,
+      createdAt: Date.now(),
+      lastLoginAt: Date.now(),
+      license: null,
+      downloads: 0
+    };
+    list.push(account);
+    saveAccounts(list);
+    startSession(account, true);
+    return account;
+  }
+
+  async function loginAccount(identifier, password, remember){
+    if (!cryptoReady()) throw new Error("Este navegador no permite iniciar sesión de forma segura. Abre la web por HTTPS.");
+    guardCheck();
+    var id = identifier.trim().toLowerCase();
+    var list = loadAccounts();
+    var account = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].emailKey === id || list[i].nameKey === id) { account = list[i]; break; }
+    }
+    if (!account) { guardFail(); throw new Error("Correo, usuario o contraseña incorrectos."); }
+    var hash = await derivePassword(password, account.salt, account.iterations || PBKDF2_ITERATIONS);
+    if (!safeEqual(hash, account.hash)) { guardFail(); throw new Error("Correo, usuario o contraseña incorrectos."); }
+    guardReset();
+    account.lastLoginAt = Date.now();
+    updateAccount(account);
+    startSession(account, remember);
+    return account;
+  }
+
+  /* ============================================================
+     Política de licencias
+     ============================================================ */
+  function decodePayload(payloadB64){
+    try {
+      return JSON.parse(dec.decode(b64ToBytes(payloadB64)));
+    } catch (err) { return null; }
+  }
+  var verifyKey = null;
+  var verifyKeyAttempted = false;
+  var verifyKeySupported = false;
+  async function ensureVerifyKey(){
+    if (verifyKeyAttempted) return verifyKeySupported;
+    verifyKeyAttempted = true;
+    try {
+      verifyKey = await crypto.subtle.importKey(
+        "raw", b64ToBytes(CFG.policyPublicKey), { name: "Ed25519" }, false, ["verify"]
+      );
+      verifyKeySupported = true;
+    } catch (err) {
+      verifyKeySupported = false;
+    }
+    return verifyKeySupported;
+  }
+  async function verifyEnvelope(envelope){
+    if (!cryptoReady()) return { supported: false, ok: null };
+    if (!(await ensureVerifyKey())) {
+      // Si el navegador no soporta Ed25519, el contenido se acepta pero se
+      // marca como "sin verificar" en el panel.
+      return { supported: false, ok: null };
+    }
+    try {
+      var ok = await crypto.subtle.verify(
+        { name: "Ed25519" }, verifyKey, b64ToBytes(envelope.signature), b64ToBytes(envelope.payload)
+      );
+      return { supported: true, ok: !!ok };
+    } catch (err) {
+      return { supported: true, ok: false };
+    }
+  }
+  async function fetchJson(url, timeoutMs){
+    var controller = new AbortController();
+    var timer = setTimeout(function(){ controller.abort(); }, timeoutMs || 8000);
+    try {
+      var response = await fetch(url + (url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), {
+        cache: "no-store", signal: controller.signal, credentials: "omit"
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  async function fetchPolicy(){
+    var urls = CFG.policyUrls || [];
+    var requests = await Promise.allSettled(urls.map(function(url){ return fetchJson(url, 8000); }));
+    var candidates = [];
+    for (var i = 0; i < requests.length; i++) {
+      var request = requests[i];
+      if (request.status !== "fulfilled") continue;
+      var envelope = request.value;
+      if (!envelope || typeof envelope.payload !== "string" || typeof envelope.signature !== "string") continue;
+      var payload = decodePayload(envelope.payload);
+      if (!payload || payload.app !== "Voltrix") continue;
+      var signature = await verifyEnvelope(envelope);
+      if (signature.supported && !signature.ok) continue;
+      var issuedMs = Date.parse(String(payload.issuedAt || "")) || 0;
+      candidates.push({
+        payload: payload,
+        issuedAtMs: issuedMs,
+        verified: signature.supported ? signature.ok === true : false,
+        signatureSupported: signature.supported,
+        source: urls[i]
+      });
+    }
+    if (!candidates.length) throw new Error("No se pudo cargar la política de licencias. Revisa tu conexión e inténtalo otra vez.");
+    candidates.sort(function(a, b){ return b.issuedAtMs - a.issuedAtMs; });
+    return candidates[0];
+  }
+  function evaluateHash(policy, hash){
+    var payload = policy.payload;
+    var now = Date.now();
+    var devKeys = Array.isArray(payload.devKeys) ? payload.devKeys : [];
+    var keys = Array.isArray(payload.keys) ? payload.keys : [];
+    var revoked = Array.isArray(payload.revoked) ? payload.revoked : [];
+    var expiresMap = payload.expires && typeof payload.expires === "object" ? payload.expires : {};
+    var isDeveloper = devKeys.indexOf(hash) >= 0;
+    var listed = keys.indexOf(hash) >= 0 || isDeveloper;
+    var isRevoked = revoked.indexOf(hash) >= 0;
+    var rawExpiry = Number(expiresMap[hash] || 0);
+    var expiresAt = rawExpiry > 0 ? rawExpiry * 1000 : null;
+    if (isRevoked) {
+      return { status: "revoked", expiresAt: expiresAt, dev: isDeveloper, message: "Esta key ha sido dada de baja. Contacta con el equipo de Voltrix en Discord." };
+    }
+    if (payload.disabled && !isDeveloper) {
+      return { status: "pending", expiresAt: expiresAt, dev: false, message: String(payload.message || "Voltrix está desactivado temporalmente. Vuelve a comprobarla más tarde.") };
+    }
+    if (!listed) {
+      return { status: "invalid", expiresAt: null, dev: false, message: "Esta key no está autorizada o fue renovada. Si ya tenías acceso, pide una nueva en Discord." };
+    }
+    var minVersion = String(payload.minVersion || "").trim();
+    if (minVersion && !isDeveloper && compareVersions(CFG.appVersion, minVersion) < 0) {
+      return { status: "pending", expiresAt: expiresAt, dev: false, message: "Actualiza Voltrix a la versión " + minVersion + " o superior para continuar." };
+    }
+    if (expiresAt && now >= expiresAt) {
+      return { status: "expired", expiresAt: expiresAt, dev: isDeveloper, message: "Tu key caducó el " + fmtDate(expiresAt) + ". Pide una nueva en el Discord de Voltrix." };
+    }
+    return { status: "active", expiresAt: expiresAt, dev: isDeveloper, message: "" };
+  }
+  function applyPolicy(policy){
+    policyState = {
+      issuedAt: policy.issuedAtMs,
+      issuedAtText: policy.payload.issuedAt || "",
+      version: policy.payload.version || 1,
+      verified: policy.verified,
+      signatureSupported: policy.signatureSupported,
+      disabled: !!policy.payload.disabled,
+      source: policy.source || "",
+      checkedAt: Date.now(),
+      error: false
+    };
+    LS.set(POLICY_KEY, policyState);
+    renderPolicy();
+  }
+  function renderPolicy(){
+    var statusEl = $("policyStatus");
+    var issuedEl = $("policyIssued");
+    var checkedEl = $("policyChecked");
+    if (!statusEl) return;
+    var state = policyState;
+    var label = "Sin comprobar", tone = "#93a1c9";
+    if (state) {
+      if (state.error && !state.issuedAt) { label = "No disponible"; tone = "#ff9fb1"; }
+      else if (state.error) { label = "Sin conexión"; tone = "#ffd28a"; }
+      else if (state.verified) { label = "Verificada"; tone = "#7dffcf"; }
+      else { label = "Sin verificar"; tone = "#ffd28a"; }
+    }
+    statusEl.innerHTML = "";
+    var dot = document.createElement("span");
+    dot.className = "dot";
+    statusEl.appendChild(dot);
+    statusEl.appendChild(document.createTextNode(label));
+    statusEl.style.color = tone;
+    issuedEl.textContent = state && state.issuedAt
+      ? fmtDate(state.issuedAt) + " · v" + (state.version || 1) + (state.disabled ? " · mantenimiento" : "")
+      : "—";
+    checkedEl.textContent = state && state.checkedAt ? fmtDateTime(state.checkedAt) : "—";
+  }
+  function setLicenseStatus(kind, title, text){
+    var el = $("licenseStatus");
+    if (!el) return;
+    el.className = "license-status " + (kind || "info");
+    var use = el.querySelector("use");
+    if (use) {
+      var icon = kind === "good" ? "#check" : kind === "bad" ? "#alert" : kind === "warn" ? "#clock" : "#shield";
+      use.setAttribute("href", icon);
+    }
+    var titleEl = el.querySelector("b");
+    var textEl = el.querySelector("p");
+    if (titleEl) titleEl.textContent = title;
+    if (textEl) textEl.textContent = text;
+  }
+  function setChip(el, kind, text){
+    if (!el) return;
+    el.className = "chip " + (kind || "mute");
+    el.innerHTML = "";
+    var dot = document.createElement("span");
+    dot.className = "dot";
+    el.appendChild(dot);
+    el.appendChild(document.createTextNode(text || ""));
+  }
+
+  /* ============================================================
+     Notificaciones
+     ============================================================ */
+  function toast(title, text, type, ms){
+    var wrap = $("toasts");
+    if (!wrap) return;
+    var el = document.createElement("div");
+    el.className = "vx-toast " + (type || "info");
+    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("class", "ic");
+    var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", type === "good" ? "#check" : type === "bad" ? "#alert" : "#info");
+    icon.appendChild(use);
+    var body = document.createElement("div");
+    var b = document.createElement("b");
+    b.textContent = title;
+    var span = document.createElement("span");
+    span.textContent = text || "";
+    body.appendChild(b);
+    if (text) body.appendChild(span);
+    el.appendChild(icon);
+    el.appendChild(body);
+    wrap.appendChild(el);
+    setTimeout(function(){
+      el.classList.add("leaving");
+      setTimeout(function(){ el.remove(); }, 260);
+    }, ms || 4300);
+  }
+
+  /* ============================================================
+     Modal de acceso
+     ============================================================ */
+  function authOpen(){ return $("authModal").classList.contains("open"); }
+  function dashOpen(){ return $("dash").classList.contains("open"); }
+  function syncBodyLock(){
+    document.body.classList.toggle("lock", authOpen() || dashOpen());
+  }
+  function switchAuthTab(mode){
+    var login = $("loginForm"), register = $("registerForm");
+    var tabs = document.querySelectorAll("[data-auth-tab]");
+    var isLogin = mode !== "register";
+    login.hidden = !isLogin;
+    register.hidden = isLogin;
+    Array.prototype.forEach.call(tabs, function(tab){
+      var on = tab.getAttribute("data-auth-tab") === (isLogin ? "login" : "register");
+      tab.classList.toggle("on", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    showError($("loginError"), "");
+    showError($("regError"), "");
+    var focus = isLogin ? $("loginId") : $("regName");
+    setTimeout(function(){ if (focus && authOpen()) focus.focus(); }, 80);
+  }
+  function openAuth(mode){
+    if (getAccount()) { openDash("resumen"); return; }
+    lastFocus = document.activeElement;
+    var modal = $("authModal");
+    $("loginId").value = LS.get(LAST_ID_KEY, "");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    switchAuthTab(mode || "login");
+    syncBodyLock();
+  }
+  function closeAuth(){
+    var modal = $("authModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    syncBodyLock();
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  /* ============================================================
+     Panel
+     ============================================================ */
+  function navigateDash(name){
+    if (!getAccount()) { closeDash(); openAuth("login"); return; }
+    var target = name || "resumen";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dash]"), function(btn){
+      btn.classList.toggle("on", btn.getAttribute("data-dash") === target);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".dash-section"), function(section){
+      section.classList.toggle("on", section.id === "dash-" + target);
+    });
+    if (target === "licencia") ensurePolicyFresh();
+    var main = document.querySelector(".dash-main");
+    if (main) main.scrollTop = 0;
+    var dash = $("dash");
+    if (dash) dash.scrollTop = 0;
+  }
+  function openDash(section){
+    var account = getAccount();
+    if (!account) { openAuth("login"); return; }
+    var dash = $("dash");
+    dash.classList.add("open");
+    dash.setAttribute("aria-hidden", "false");
+    syncBodyLock();
+    updateNav();
+    renderAll();
+    navigateDash(section || "resumen");
+  }
+  function closeDash(){
+    var dash = $("dash");
+    dash.classList.remove("open");
+    dash.setAttribute("aria-hidden", "true");
+    syncBodyLock();
+  }
+  function logout(){
+    clearSession();
+    updateNav();
+    closeDash();
+    toast("Sesión cerrada", "Hasta la próxima.", "info");
+  }
+
+  function updateNav(){
+    var account = getAccount();
+    var chip = $("navAuth");
+    var icon = $("navAuthIcon");
+    var label = $("navAuthLabel");
+    if (!chip || !icon || !label) return;
+    icon.setAttribute("aria-hidden", "true");
+    if (account) {
+      chip.classList.add("logged");
+      chip.setAttribute("aria-label", account.name + ", abrir mi cuenta");
+      icon.className = "chip-av";
+      icon.setAttribute("data-ini", initials(account.name));
+      icon.textContent = "";
+      label.textContent = account.name;
+    } else {
+      chip.classList.remove("logged");
+      chip.setAttribute("aria-label", "Entrar");
+      icon.className = "chip-ic";
+      icon.innerHTML = '<svg class="ic"><use href="#user"/></svg>';
+      label.textContent = "Entrar";
+    }
+  }
+
+  function renderAll(){
+    var account = getAccount();
+    if (!account) return;
+    updateNav();
+    var name = account.name;
+    $("dashAvatar").textContent = initials(name);
+    $("dashTopName").textContent = name;
+    $("dashTopMail").textContent = account.email;
+    $("helloName").textContent = name.split(/\s+/)[0];
+    $("profileName").value = account.name;
+    $("profileEmail").value = account.email;
+    $("accountSince").textContent = "Cuenta creada el " + fmtDate(account.createdAt) + " · guardada solo en este navegador.";
+    renderLicense(account);
+    renderDownloads();
+  }
+
+  function renderDownloads(){
+    var quick = $("quickDownload");
+    var dashDownload = $("dashDownload");
+    if (quick) quick.href = CFG.downloadUrl;
+    if (dashDownload) dashDownload.href = CFG.downloadUrl;
+    var hash = $("hashText");
+    var copy = $("copyHash");
+    if (hash) hash.textContent = shortHash(CFG.build.sha256);
+    if (copy) copy.title = CFG.build.sha256;
+  }
+
+  function renderLicense(account){
+    var license = account && account.license ? account.license : null;
+    var statCard = $("statLicCard");
+    var daysCard = $("statDaysCard");
+    var summaryBox = $("summaryKeyBox");
+    var bar = $("summaryBar");
+    var fill = $("summaryBarFill");
+    var summaryBtn = $("summaryBtn");
+    var removeBtn = $("licenseRemove");
+    var chip = $("licenseChip");
+    var summaryChip = $("summaryChip");
+    var statLicense = $("statLicense");
+    var statLicenseSub = $("statLicenseSub");
+    var statDays = $("statDays");
+    var statDaysSub = $("statDaysSub");
+    var summaryKey = $("summaryKey");
+    var summaryKeySub = $("summaryKeySub");
+    var summaryExpiry = $("summaryExpiry");
+    var summaryPlan = $("summaryPlan");
+
+    statCard.className = "stat-card";
+    daysCard.className = "stat-card";
+    summaryBox.className = "license-main";
+    bar.className = "license-bar";
+    if (fill) fill.style.width = "0%";
+
+    if (!license) {
+      setChip(chip, "mute", "Sin vincular");
+      setChip(summaryChip, "mute", "Sin vincular");
+      statLicense.textContent = "Sin vincular";
+      statLicenseSub.textContent = "Vincula tu key";
+      statDays.textContent = "—";
+      statDaysSub.textContent = "Sin caducidad";
+      summaryKey.textContent = "Sin vincular";
+      summaryKeySub.textContent = "Aún no has vinculado ninguna key.";
+      summaryExpiry.textContent = "—";
+      summaryPlan.textContent = "—";
+      summaryBtn.textContent = "Vincular key";
+      if (removeBtn) removeBtn.hidden = true;
+      bar.classList.add("linked");
+      if (fill) fill.style.width = "0%";
+      setLicenseStatus("info", "Comprobación firmada", "La política se verifica con la firma pública de Voltrix cuando el navegador lo permite.");
+      return;
+    }
+
+    var masked = license.masked || (normalizeKey(license.key) ? maskKey(normalizeKey(license.key)) : String(license.key || "Key"));
+    var status = license.status || "active";
+    var left = daysLeft(license.expiresAt);
+    if (status === "active" && left === 0 && license.expiresAt) status = "expired";
+    if (status === "active" && license.expiresAt && Date.now() >= license.expiresAt) status = "expired";
+
+    summaryKey.textContent = masked;
+    if (removeBtn) removeBtn.hidden = false;
+    summaryBtn.textContent = "Gestionar licencia";
+
+    if (status === "active") {
+      statCard.classList.add("good");
+      statLicense.textContent = "Activa";
+      statLicenseSub.textContent = license.dev ? "Key de desarrollador" : license.expiresAt ? "Licencia temporal" : "Licencia permanente";
+      statDays.textContent = license.expiresAt ? String(left) : "—";
+      statDaysSub.textContent = license.expiresAt ? "Caduca el " + fmtDate(license.expiresAt) : "Sin caducidad";
+      setChip(chip, "good", "Activa");
+      setChip(summaryChip, "good", "Activa");
+      summaryBox.classList.add("linked");
+      bar.classList.add("linked");
+      if (fill) fill.style.width = license.expiresAt ? Math.max(4, Math.min(100, left / 30 * 100)) + "%" : "100%";
+      summaryExpiry.textContent = license.expiresAt ? "Caduca el " + fmtDate(license.expiresAt) : "Sin caducidad";
+      summaryPlan.textContent = license.dev ? "Desarrollador" : license.expiresAt ? "Temporal · " + left + " días" : "Permanente";
+      summaryKeySub.textContent = license.expiresAt ? "Te quedan " + left + " días de acceso." : "Tu acceso no caduca.";
+      setLicenseStatus("good", "Licencia activa", license.expiresAt
+        ? "Activa hasta el " + fmtDate(license.expiresAt) + " (" + left + " días)."
+        : (license.dev ? "Key de desarrollador con acceso permanente." : "Key permanente con acceso completo."));
+      return;
+    }
+
+    if (status === "expired") {
+      statCard.classList.add("bad");
+      statLicense.textContent = "Caducada";
+      statLicenseSub.textContent = "Pide una nueva en Discord";
+      statDays.textContent = "0";
+      statDaysSub.textContent = license.expiresAt ? "Caducó el " + fmtDate(license.expiresAt) : "Sin acceso";
+      setChip(chip, "bad", "Caducada");
+      setChip(summaryChip, "bad", "Caducada");
+      summaryBox.classList.add("bad");
+      bar.classList.add("bad");
+      if (fill) fill.style.width = "0%";
+      summaryExpiry.textContent = license.expiresAt ? "Caducó el " + fmtDate(license.expiresAt) : "—";
+      summaryPlan.textContent = "Temporal";
+      summaryKeySub.textContent = "Tu key ya no está activa.";
+      setLicenseStatus("bad", "Key caducada", license.message || (license.expiresAt ? "Caducó el " + fmtDate(license.expiresAt) + ". Pide una nueva en Discord." : "Pide una nueva key en Discord."));
+      return;
+    }
+
+    if (status === "revoked" || status === "invalid") {
+      statCard.classList.add("bad");
+      statLicense.textContent = status === "revoked" ? "Revocada" : "No válida";
+      statLicenseSub.textContent = "Contacta en Discord";
+      statDays.textContent = "—";
+      statDaysSub.textContent = "Sin acceso";
+      setChip(chip, "bad", statLicense.textContent);
+      setChip(summaryChip, "bad", statLicense.textContent);
+      summaryBox.classList.add("bad");
+      bar.classList.add("bad");
+      if (fill) fill.style.width = "0%";
+      summaryExpiry.textContent = "—";
+      summaryPlan.textContent = "—";
+      summaryKeySub.textContent = "Esta key no tiene acceso.";
+      setLicenseStatus("bad", status === "revoked" ? "Key revocada" : "Key no válida", license.message || "Contacta con el equipo de Voltrix en Discord.");
+      return;
+    }
+
+    // pending (mantenimiento o versión mínima)
+    statCard.classList.add("warn");
+    statLicense.textContent = "En pausa";
+    statLicenseSub.textContent = "Vuelve a comprobarla";
+    statDays.textContent = license.expiresAt ? String(left) : "—";
+    statDaysSub.textContent = license.expiresAt ? "Caduca el " + fmtDate(license.expiresAt) : "Sin caducidad";
+    setChip(chip, "warn", "En pausa");
+    setChip(summaryChip, "warn", "En pausa");
+    summaryBox.classList.add("warn");
+    bar.classList.add("warn");
+    if (fill) fill.style.width = license.expiresAt ? Math.max(4, Math.min(100, left / 30 * 100)) + "%" : "40%";
+    summaryExpiry.textContent = license.expiresAt ? "Caduca el " + fmtDate(license.expiresAt) : "Sin caducidad";
+    summaryPlan.textContent = license.expiresAt ? "Temporal · " + left + " días" : "Permanente";
+    summaryKeySub.textContent = "La verificación está en pausa.";
+    setLicenseStatus("warn", "Verificación en pausa", license.message || "El servicio de licencias está en mantenimiento. Vuelve a comprobarla en unos minutos.");
+  }
+
+  async function ensurePolicyFresh(){
+    var account = getAccount();
+    if (!account) return;
+    if (policyState && policyState.checkedAt && Date.now() - policyState.checkedAt < 15 * 60000) return;
+    await refreshPolicy(true);
+  }
+  async function refreshPolicy(silent){
+    var button = $("policyRefresh");
+    if (button && !silent) { button.disabled = true; button.textContent = "Comprobando…"; }
+    if (!silent) renderPolicy();
+    try {
+      var policy = await fetchPolicy();
+      applyPolicy(policy);
+      var account = getAccount();
+      if (account && account.license) {
+        var result = evaluateHash(policy, account.license.hash);
+        account.license.status = result.status;
+        account.license.dev = !!result.dev;
+        account.license.expiresAt = result.expiresAt;
+        account.license.message = result.message || "";
+        account.license.verified = policy.verified;
+        account.license.issuedAt = policy.issuedAtMs;
+        account.license.checkedAt = Date.now();
+        updateAccount(account);
+        renderLicense(account);
+      }
+      if (!silent) toast("Licencia comprobada", "La política se ha actualizado.", "good");
+    } catch (err) {
+      policyState = Object.assign({}, policyState || {}, { checkedAt: Date.now(), error: true });
+      renderPolicy();
+      if (!silent) toast("No se pudo comprobar", err.message || "Revisa tu conexión.", "bad");
+    } finally {
+      if (button) { button.disabled = false; button.textContent = "Volver a comprobar"; }
+    }
+  }
+
+  /* ============================================================
+     Acciones de licencia
+     ============================================================ */
+  function formatKeyInput(){
+    var input = $("licenseInput");
+    if (!input) return;
+    var raw = input.value.toUpperCase().replace(/[^A-Z2-9]/g, "");
+    var body = raw.indexOf("VLX") === 0 ? raw.slice(3) : raw;
+    body = body.slice(0, 20);
+    var groups = body.match(/.{1,4}/g) || [];
+    input.value = groups.length ? "VLX-" + groups.join("-") : "";
+  }
+  async function linkLicense(event){
+    event.preventDefault();
+    showError($("licenseError"), "");
+    var input = $("licenseInput");
+    var norm = normalizeKey(input.value);
+    if (!norm) {
+      showError($("licenseError"), "La key debe tener el formato VLX-XXXX-XXXX-XXXX-XXXX-XXXX.");
+      input.focus();
+      return;
+    }
+    if (!cryptoReady()) {
+      showError($("licenseError"), "Este navegador no puede comprobar la key de forma segura. Abre la web por HTTPS.");
+      return;
+    }
+    var button = $("licenseSubmit");
+    busy(button, true, "Comprobando…");
+    try {
+      var policy = await fetchPolicy();
+      applyPolicy(policy);
+      var hash = await sha256Hex(norm);
+      var result = evaluateHash(policy, hash);
+      if (result.status === "invalid") {
+        var existing = getAccount();
+        if (!existing || !existing.license) {
+          renderLicense(existing);
+          setLicenseStatus("bad", "Key no válida", result.message);
+        }
+        showError($("licenseError"), "Esa key no aparece en la política actual. Revisa que esté completa o pide una nueva en Discord.");
+        toast("Key no válida", "No aparece en la política firmada de Voltrix.", "bad");
+        return;
+      }
+      var account = getAccount();
+      if (!account) throw new Error("La sesión ha caducado. Vuelve a entrar.");
+      account.license = {
+        masked: maskKey(norm),
+        hash: hash,
+        status: result.status,
+        dev: !!result.dev,
+        expiresAt: result.expiresAt || null,
+        message: result.message || "",
+        issuedAt: policy.issuedAtMs,
+        verified: policy.verified,
+        checkedAt: Date.now()
+      };
+      if (!updateAccount(account)) throw new Error("No se pudo guardar la key en este navegador.");
+      renderAll();
+      input.value = "";
+      if (result.status === "active") {
+        toast("Licencia vinculada", result.expiresAt ? "Activa hasta el " + fmtDate(result.expiresAt) + "." : "Tu key está activa.", "good");
+      } else if (result.status === "pending") {
+        toast("Key guardada en pausa", result.message || "Vuelve a comprobarla más tarde.", "info");
+      } else {
+        toast("Key guardada", result.message || "Revisa el estado de tu licencia.", "bad");
+      }
+    } catch (err) {
+      showError($("licenseError"), err.message || "No se pudo comprobar la key.");
+      toast("No se pudo comprobar", err.message || "Revisa tu conexión.", "bad");
+    } finally {
+      busy(button, false);
+    }
+  }
+  async function pasteKey(){
+    var input = $("licenseInput");
+    try {
+      var text = await navigator.clipboard.readText();
+      if (!text) throw new Error("Vacío");
+      input.value = text;
+      formatKeyInput();
+      input.focus();
+    } catch (err) {
+      input.focus();
+      toast("Pega la key", "Usa Ctrl+V en el campo de la key.", "info");
+    }
+  }
+  function removeLicense(){
+    var account = getAccount();
+    if (!account || !account.license) return;
+    if (!window.confirm("¿Desvincular la key de esta cuenta? La key seguirá siendo tuya.")) return;
+    account.license = null;
+    updateAccount(account);
+    renderAll();
+    setLicenseStatus("info", "Key desvinculada", "Puedes volver a vincularla cuando quieras.");
+    toast("Key desvinculada", "La key se ha quitado de esta cuenta.", "info");
+  }
+
+  /* ============================================================
+     Perfil, contraseña y baja
+     ============================================================ */
+  function bindProfile(){
+    $("profileForm").addEventListener("submit", function(event){
+      event.preventDefault();
+      showError($("profileError"), "");
+      var account = getAccount();
+      if (!account) return;
+      var name = $("profileName").value.trim();
+      var email = $("profileEmail").value.trim();
+      if (!validName(name)) { showError($("profileError"), "El nombre debe tener entre 3 y 20 caracteres."); return; }
+      if (!isEmail(email)) { showError($("profileError"), "Escribe un correo válido."); return; }
+      var list = loadAccounts();
+      var nameKey = name.toLowerCase(), emailKey = email.toLowerCase();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === account.id) continue;
+        if (list[i].emailKey === emailKey) { showError($("profileError"), "Ese correo ya está en uso por otra cuenta."); return; }
+        if (list[i].nameKey === nameKey) { showError($("profileError"), "Ese nombre ya está en uso. Elige otro."); return; }
+      }
+      account.name = name;
+      account.nameKey = nameKey;
+      account.email = email;
+      account.emailKey = emailKey;
+      if (!updateAccount(account)) { showError($("profileError"), "No se pudo guardar. Revisa el almacenamiento del navegador."); return; }
+      LS.set(LAST_ID_KEY, email);
+      renderAll();
+      toast("Perfil actualizado", "Tus datos se han guardado.", "good");
+    });
+
+    $("passwordForm").addEventListener("submit", async function(event){
+      event.preventDefault();
+      showError($("passwordError"), "");
+      var account = getAccount();
+      if (!account) return;
+      var current = $("currentPass").value;
+      var next = $("newPass").value;
+      var repeat = $("newPass2").value;
+      if (!current) { showError($("passwordError"), "Escribe tu contraseña actual."); return; }
+      var problem = passwordProblem(next);
+      if (problem) { showError($("passwordError"), problem); return; }
+      if (next !== repeat) { showError($("passwordError"), "Las contraseñas nuevas no coinciden."); return; }
+      if (next === current) { showError($("passwordError"), "La nueva contraseña debe ser distinta de la actual."); return; }
+      var button = $("passwordSubmit");
+      busy(button, true, "Guardando…");
+      try {
+        var currentHash = await derivePassword(current, account.salt, account.iterations || PBKDF2_ITERATIONS);
+        if (!safeEqual(currentHash, account.hash)) { showError($("passwordError"), "La contraseña actual no es correcta."); return; }
+        var salt = bytesToB64(crypto.getRandomValues(new Uint8Array(16)));
+        account.salt = salt;
+        account.iterations = PBKDF2_ITERATIONS;
+        account.hash = await derivePassword(next, salt, PBKDF2_ITERATIONS);
+        if (!updateAccount(account)) throw new Error("No se pudo guardar la contraseña.");
+        $("currentPass").value = "";
+        $("newPass").value = "";
+        $("newPass2").value = "";
+        toast("Contraseña cambiada", "Usa la nueva la próxima vez que entres.", "good");
+      } catch (err) {
+        showError($("passwordError"), err.message || "No se pudo cambiar la contraseña.");
+      } finally {
+        busy(button, false);
+      }
+    });
+
+    $("deleteAccount").addEventListener("click", function(){
+      var form = $("deleteForm");
+      form.hidden = false;
+      showError($("deleteError"), "");
+      $("deletePass").focus();
+    });
+    $("deleteCancel").addEventListener("click", function(){
+      $("deleteForm").hidden = true;
+      $("deletePass").value = "";
+      showError($("deleteError"), "");
+    });
+    $("deleteForm").addEventListener("submit", async function(event){
+      event.preventDefault();
+      showError($("deleteError"), "");
+      var account = getAccount();
+      if (!account) return;
+      var password = $("deletePass").value;
+      var button = $("deleteSubmit");
+      busy(button, true, "Eliminando…");
+      try {
+        var hash = await derivePassword(password, account.salt, account.iterations || PBKDF2_ITERATIONS);
+        if (!safeEqual(hash, account.hash)) { showError($("deleteError"), "La contraseña no es correcta."); return; }
+        var list = loadAccounts().filter(function(item){ return item.id !== account.id; });
+        if (!LS.set(ACCOUNTS_KEY, list)) throw new Error("No se pudo eliminar la cuenta del almacenamiento.");
+        clearSession();
+        updateNav();
+        closeDash();
+        $("deleteForm").hidden = true;
+        $("deletePass").value = "";
+        toast("Cuenta eliminada", "Se han borrado tus datos de este navegador.", "info");
+      } catch (err) {
+        showError($("deleteError"), err.message || "No se pudo eliminar la cuenta.");
+      } finally {
+        busy(button, false);
+      }
+    });
+  }
+
+  /* ============================================================
+     Eventos
+     ============================================================ */
+  function bindAuth(){
+    $("navAuth").addEventListener("click", function(){
+      if (getAccount()) openDash("resumen");
+      else openAuth("login");
+    });
+    $("dlAccount").addEventListener("click", function(){
+      if (getAccount()) openDash("resumen");
+      else openAuth("login");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-close-auth]"), function(el){
+      el.addEventListener("click", closeAuth);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-auth-tab]"), function(tab){
+      tab.addEventListener("click", function(){ switchAuthTab(tab.getAttribute("data-auth-tab")); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-auth-go]"), function(btn){
+      btn.addEventListener("click", function(){ switchAuthTab(btn.getAttribute("data-auth-go")); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-eye]"), function(btn){
+      btn.addEventListener("click", function(){
+        var input = $(btn.getAttribute("data-eye"));
+        var show = input.type === "password";
+        input.type = show ? "text" : "password";
+        var use = btn.querySelector("use");
+        if (use) use.setAttribute("href", show ? "#eye-off" : "#eye");
+        btn.setAttribute("aria-label", show ? "Ocultar contraseña" : "Mostrar contraseña");
+      });
+    });
+    $("forgotBtn").addEventListener("click", function(){
+      toast("Cuentas locales", "Si olvidaste la contraseña, crea una cuenta nueva o pide ayuda en el Discord de Voltrix.", "info", 6000);
+    });
+    $("termsBtn").addEventListener("click", function(event){
+      event.preventDefault();
+      event.stopPropagation();
+      window.open(CFG.discordUrl, "_blank", "noopener");
+    });
+
+    $("loginForm").addEventListener("submit", async function(event){
+      event.preventDefault();
+      showError($("loginError"), "");
+      var identifier = $("loginId").value.trim();
+      var password = $("loginPass").value;
+      if (!identifier || !password) { showError($("loginError"), "Escribe tu correo o usuario y tu contraseña."); return; }
+      var button = $("loginSubmit");
+      busy(button, true, "Entrando…");
+      try {
+        await loginAccount(identifier, password, $("remember").checked);
+        var account = getAccount();
+        closeAuth();
+        updateNav();
+        openDash("resumen");
+        toast("Hola, " + account.name.split(/\s+/)[0], "Has entrado en tu cuenta de Voltrix.", "good");
+        $("loginPass").value = "";
+      } catch (err) {
+        showError($("loginError"), err.message || "No se pudo iniciar sesión.");
+      } finally {
+        busy(button, false);
+      }
+    });
+
+    $("registerForm").addEventListener("submit", async function(event){
+      event.preventDefault();
+      showError($("regError"), "");
+      var name = $("regName").value.trim();
+      var email = $("regEmail").value.trim();
+      var password = $("regPass").value;
+      var repeat = $("regPass2").value;
+      if (!validName(name)) { showError($("regError"), "El nombre debe tener entre 3 y 20 caracteres."); return; }
+      if (!isEmail(email)) { showError($("regError"), "Escribe un correo válido."); return; }
+      var problem = passwordProblem(password);
+      if (problem) { showError($("regError"), problem); return; }
+      if (password !== repeat) { showError($("regError"), "Las contraseñas no coinciden."); return; }
+      if (!$("regTerms").checked) { showError($("regError"), "Acepta las normas de la comunidad para continuar."); return; }
+      var button = $("regSubmit");
+      busy(button, true, "Creando…");
+      try {
+        var account = await registerAccount(name, email, password);
+        closeAuth();
+        updateNav();
+        openDash("resumen");
+        toast("Cuenta creada", "Bienvenido, " + account.name.split(/\s+/)[0] + ".", "good");
+        $("regPass").value = "";
+        $("regPass2").value = "";
+        $("regTerms").checked = false;
+      } catch (err) {
+        showError($("regError"), err.message || "No se pudo crear la cuenta.");
+      } finally {
+        busy(button, false);
+      }
+    });
+
+    $("regPass").addEventListener("input", function(){
+      var value = $("regPass").value;
+      var score = scorePassword(value);
+      var meter = $("pwMeter");
+      var hint = $("pwHint");
+      meter.setAttribute("data-score", String(score));
+      hint.className = "pw-hint";
+      if (!value) { hint.textContent = "Usa al menos 8 caracteres, una letra y un número."; }
+      else if (value.length < 8) { hint.textContent = "Al menos 8 caracteres."; hint.classList.add("warn"); }
+      else if (!/[A-Za-z]/.test(value) || !/[0-9]/.test(value)) { hint.textContent = "Incluye una letra y un número."; hint.classList.add("warn"); }
+      else if (score <= 1) { hint.textContent = "Contraseña débil."; hint.classList.add("warn"); }
+      else if (score === 2) { hint.textContent = "Aceptable. Añade mayúsculas o símbolos para mejorarla."; }
+      else if (score === 3) { hint.textContent = "Buena contraseña."; hint.classList.add("ok"); }
+      else { hint.textContent = "Contraseña fuerte."; hint.classList.add("ok"); }
+    });
+
+    document.addEventListener("keydown", function(event){
+      if (event.key === "Escape") {
+        if (authOpen()) { closeAuth(); return; }
+        if (dashOpen()) { closeDash(); return; }
+      }
+      if (event.key === "Tab" && authOpen()) {
+        var card = document.querySelector(".auth-card");
+        var focusable = Array.prototype.filter.call(
+          card.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+          function(el){ return el.getClientRects().length > 0; }
+        );
+        if (!focusable.length) return;
+        var first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  function bindDashboard(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dash]"), function(btn){
+      btn.addEventListener("click", function(){ navigateDash(btn.getAttribute("data-dash")); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-go-dash]"), function(btn){
+      btn.addEventListener("click", function(){ navigateDash(btn.getAttribute("data-go-dash")); });
+    });
+    $("dashExit").addEventListener("click", closeDash);
+    $("dashBrand").addEventListener("click", function(event){ event.preventDefault(); closeDash(); });
+    $("dashLogout").addEventListener("click", logout);
+    $("dashLogoutTop").addEventListener("click", logout);
+    $("quickLogout").addEventListener("click", logout);
+    $("licenseForm").addEventListener("submit", linkLicense);
+    $("licenseInput").addEventListener("input", formatKeyInput);
+    $("licensePaste").addEventListener("click", pasteKey);
+    $("licenseRemove").addEventListener("click", removeLicense);
+    $("policyRefresh").addEventListener("click", function(){ refreshPolicy(false); });
+    $("copyHash").addEventListener("click", async function(){
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(CFG.build.sha256);
+        else throw new Error("Sin portapapeles");
+        toast("Hash copiado", "Compáralo con el archivo descargado.", "good");
+      } catch (err) {
+        var area = document.createElement("textarea");
+        area.value = CFG.build.sha256;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); toast("Hash copiado", "Compáralo con el archivo descargado.", "good"); }
+        catch (error) { toast("No se pudo copiar", "Selecciona el hash y cópialo a mano.", "bad"); }
+        area.remove();
+      }
+    });
+    function trackDownload(){
+      var account = getAccount();
+      if (!account) return;
+      account.downloads = (account.downloads || 0) + 1;
+      account.lastDownloadAt = Date.now();
+      updateAccount(account);
+    }
+    $("dashDownload").addEventListener("click", trackDownload);
+    $("quickDownload").addEventListener("click", trackDownload);
+  }
+
+  function init(){
+    migrateAccounts();
+    var cached = LS.get(POLICY_KEY, null);
+    if (cached && typeof cached === "object") policyState = cached;
+    renderPolicy();
+    updateNav();
+    bindAuth();
+    bindDashboard();
+    bindProfile();
+    if (getAccount()) {
+      renderAll();
+    }
+    window.addEventListener("storage", function(event){
+      if (event.key !== ACCOUNTS_KEY && event.key !== SESSION_KEY) return;
+      updateNav();
+      if (dashOpen()) {
+        if (!getAccount()) closeDash();
+        else renderAll();
+      }
+    });
+    // El botón de descarga de la portada también apunta a la URL configurada.
+    var landingDownload = document.getElementById("dlBtn");
+    if (landingDownload) landingDownload.href = CFG.downloadUrl;
+    var note = document.getElementById("dlNote");
+    if (note) note.textContent = CFG.build.size + " · " + CFG.build.sizeMb + " · Windows 10 (22H2) y Windows 11.";
+  }
+
+  init();
 })();
 </script>
 </body>
