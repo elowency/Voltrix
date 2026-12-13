@@ -931,7 +931,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
       <form class="auth-form" id="loginForm" novalidate>
         <h2 id="authTitle">Bienvenido de vuelta</h2>
         <p class="auth-sub">Entra para ver el estado de tu licencia y tus descargas.</p>
-        <label class="field" for="loginId">Correo o usuario
+        <label class="field" for="loginId"><span id="loginIdLabel">Correo o usuario</span>
           <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="tu@correo.com" required>
         </label>
         <label class="field" for="loginPass">Contraseña
@@ -945,6 +945,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
           <button class="linklike" type="button" id="forgotBtn">¿Olvidaste tu contraseña?</button>
         </div>
         <p class="form-error" id="loginError" role="alert"></p>
+        <button class="linklike" type="button" id="resendConfirm" hidden style="margin:-2px 0 12px;font-size:13px">Reenviar correo de confirmación</button>
         <button class="btn p auth-submit" id="loginSubmit" type="submit">Entrar</button>
         <p class="auth-switch">¿No tienes cuenta? <button type="button" data-auth-go="register">Créala gratis</button></p>
       </form>
@@ -981,7 +982,27 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
         <p class="auth-switch">¿Ya tienes cuenta? <button type="button" data-auth-go="login">Entra aquí</button></p>
       </form>
 
-      <p class="auth-note"><svg class="ic"><use href="#shield"/></svg><span>Cuenta local: tus datos se guardan solo en este navegador.</span></p>
+      <form class="auth-form" id="recoveryForm" novalidate hidden>
+        <h2>Nueva contraseña</h2>
+        <p class="auth-sub">Elige una contraseña nueva para tu cuenta de Voltrix.</p>
+        <label class="field" for="recPass">Nueva contraseña
+          <span class="field-wrap">
+            <input id="recPass" name="recPass" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
+            <button class="eye" type="button" data-eye="recPass" aria-label="Mostrar contraseña"><svg class="ic"><use href="#eye"/></svg></button>
+          </span>
+        </label>
+        <label class="field" for="recPass2">Repite la contraseña
+          <span class="field-wrap">
+            <input id="recPass2" name="recPass2" type="password" autocomplete="new-password" placeholder="Otra vez" required>
+            <button class="eye" type="button" data-eye="recPass2" aria-label="Mostrar contraseña"><svg class="ic"><use href="#eye"/></svg></button>
+          </span>
+        </label>
+        <p class="form-error" id="recError" role="alert"></p>
+        <button class="btn p auth-submit" id="recSubmit" type="submit">Guardar contraseña</button>
+        <p class="auth-switch">¿Ya la cambiaste? <button type="button" data-auth-go="login">Entra aquí</button></p>
+      </form>
+
+      <p class="auth-note"><svg class="ic"><use href="#shield"/></svg><span id="authNoteText">Cuenta local: tus datos se guardan solo en este navegador.</span></p>
     </div>
   </div>
 </div>
@@ -1092,7 +1113,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
             <div class="policy-row"><span>Política</span><b id="policyStatus"><span class="dot"></span>Sin comprobar</b></div>
             <div class="policy-row"><span>Emitida</span><b id="policyIssued">—</b></div>
             <div class="policy-row"><span>Última comprobación</span><b id="policyChecked">—</b></div>
-            <p class="small">La key se guarda solo en este navegador. Para usar Voltrix no hace falta tener la web abierta: la aplicación valida la licencia por su cuenta.</p>
+            <p class="small" id="licenseStoreNote">La key se guarda solo en este navegador. Para usar Voltrix no hace falta tener la web abierta: la aplicación valida la licencia por su cuenta.</p>
           </div>
         </section>
 
@@ -1128,7 +1149,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
           <div class="dash-head">
             <p class="dash-kicker">Cuenta</p>
             <h1>Tu <em>perfil.</em></h1>
-            <p>Gestiona tus datos de acceso. Todo se guarda en este navegador.</p>
+            <p id="accountLead">Gestiona tus datos de acceso. Todo se guarda en este navegador.</p>
           </div>
           <div class="account-grid">
             <article class="panel">
@@ -1140,6 +1161,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
                 <label class="field" for="profileEmail">Correo
                   <input id="profileEmail" type="email" autocomplete="email" required>
                 </label>
+                <p class="small" id="emailHint" hidden>El correo se gestiona desde tu cuenta. Para cambiarlo, pide ayuda en Discord.</p>
                 <p class="form-error" id="profileError" role="alert"></p>
                 <button class="btn p sm" id="profileSubmit" type="submit">Guardar cambios</button>
               </form>
@@ -1164,7 +1186,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);background:linear-gradi
             <article class="panel full danger-zone">
               <div class="panel-head"><h2>Eliminar cuenta</h2></div>
               <div class="danger-row">
-                <p>Borra tu cuenta y la key guardada de este navegador. No afecta a tu key real ni a tu instalación de Voltrix.</p>
+                <p id="deleteLead">Borra tu cuenta y la key guardada de este navegador. No afecta a tu key real ni a tu instalación de Voltrix.</p>
                 <button class="btn danger sm" id="deleteAccount" type="button">Eliminar cuenta</button>
               </div>
               <form id="deleteForm" hidden style="margin-top:16px">
@@ -1233,6 +1255,11 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
       "https://raw.githubusercontent.com/elowency/voltrix-license/main/license_policy.json"
     ],
     policyPublicKey: "3lTzchu9Ynkr1pthcj0iujNVE36hhdYp6cSXd9h3-tU",
+    // Cuentas sincronizadas (opcional). Rellena estos dos datos con los de tu
+    // proyecto de Supabase (Project Settings > API). Si los dejas vacíos, la
+    // web usa el modo local de siempre (localStorage).
+    supabaseUrl: "https://thtwksbsdpbduskogsoq.supabase.co",
+    supabaseAnonKey: "sb_publishable_KmYcfgyEt9tYfRL-kbPz7w_ZRy2azk-",
     build: {
       version: "3.0",
       size: "18.636.570 bytes",
@@ -1250,6 +1277,11 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
   var POLICY_KEY = "vx.policy.v1";
   var LAST_ID_KEY = "vx.lastid.v1";
   var PBKDF2_ITERATIONS = 210000;
+  var SUPABASE_URL = String(CFG.supabaseUrl || "").replace(/\/+$/, "");
+  var SUPABASE_KEY = String(CFG.supabaseAnonKey || "").trim();
+  var REMOTE_AUTH = /^https?:\/\//.test(SUPABASE_URL) && SUPABASE_KEY.length > 20;
+  var PROFILE_PREFIX = "vx.profile.";
+  var recoveryState = null;
   var KEY_RE = /^[ABCDEFGHJKMNPQRSTVWXYZ23456789]{20}$/;
   var enc = new TextEncoder();
   var dec = new TextDecoder();
@@ -1441,6 +1473,7 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     if (changed) LS.set(ACCOUNTS_KEY, list);
   }
   function updateAccount(account){
+    if (REMOTE_AUTH) return saveRemoteProfile(account);
     var list = loadAccounts();
     for (var i = 0; i < list.length; i++) {
       if (list[i].id === account.id) { list[i] = account; return LS.set(ACCOUNTS_KEY, list); }
@@ -1449,7 +1482,10 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
   }
   function currentSession(){
     var session = LS.get(SESSION_KEY, null) || SS.get(SESSION_KEY, null);
-    if (!session || !session.uid || !session.exp) return null;
+    if (REMOTE_AUTH) {
+      return session && session.mode === "remote" && session.uid ? session : null;
+    }
+    if (!session || session.mode === "remote" || !session.uid || !session.exp) return null;
     if (Date.now() >= Number(session.exp)) {
       LS.del(SESSION_KEY);
       SS.del(SESSION_KEY);
@@ -1458,6 +1494,7 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     return session;
   }
   function getAccount(){
+    if (REMOTE_AUTH) return remoteAccount();
     var session = currentSession();
     if (!session) return null;
     var account = findAccountById(session.uid);
@@ -1494,7 +1531,269 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
   }
   function guardReset(){ LS.del(GUARD_KEY); }
 
+  /* ============================================================
+     Supabase (opcional)
+     Con CFG.supabaseUrl y CFG.supabaseAnonKey configurados, las
+     cuentas viven en Supabase. Si están vacíos, todo funciona en
+     modo local como antes.
+     ============================================================ */
+  function sbHeaders(token){
+    var headers = {
+      "apikey": SUPABASE_KEY,
+      "Content-Type": "application/json"
+    };
+    // Con las claves nuevas (sb_publishable_...) no se manda la clave como
+    // Bearer: solo se envía el token del usuario cuando existe.
+    if (token) headers.Authorization = "Bearer " + token;
+    return headers;
+  }
+  function sbError(data, status){
+    var msg = (data && (data.msg || data.message || data.error_description || data.error)) || ("Error " + status);
+    var code = (data && (data.error_code || data.code)) || "";
+    var lower = String(msg).toLowerCase();
+    var friendly = String(msg);
+    if (lower.indexOf("invalid login credentials") >= 0) { friendly = "Correo o contraseña incorrectos."; code = code || "invalid_credentials"; }
+    else if (lower.indexOf("email not confirmed") >= 0) { friendly = "Confirma tu correo antes de entrar. Revisa tu bandeja de entrada."; code = "email_not_confirmed"; }
+    else if (lower.indexOf("user already registered") >= 0 || code === "user_already_exists") { friendly = "Ya existe una cuenta con ese correo. Inicia sesión o recupera tu contraseña."; code = "user_already_exists"; }
+    else if (lower.indexOf("password should be at least") >= 0 || lower.indexOf("weak password") >= 0) { friendly = "La contraseña es demasiado débil o corta."; }
+    else if (lower.indexOf("rate limit") >= 0 || lower.indexOf("over_email_send_rate_limit") >= 0) { friendly = "Demasiados intentos o correos seguidos. Espera unos minutos."; }
+    else if (lower.indexOf("invalid email") >= 0 || lower.indexOf("unable to validate email") >= 0) { friendly = "El correo no es válido."; }
+    else if (lower.indexOf("jwt") >= 0 || lower.indexOf("token has expired") >= 0 || lower.indexOf("invalid claim") >= 0) { friendly = "El enlace ha caducado. Pide uno nuevo."; code = code || "token_expired"; }
+    else if (code === "PGRST202" || lower.indexOf("could not find the function") >= 0) { friendly = "La eliminación de cuentas no está disponible ahora mismo. Pide ayuda en el Discord de Voltrix."; code = code || "delete_unavailable"; }
+    else if (lower.indexOf("invalid api key") >= 0) { friendly = "La configuración de cuentas no es válida. Avisa al equipo de Voltrix."; code = code || "invalid_api_key"; }
+    var err = new Error(friendly);
+    err.code = code;
+    err.status = status;
+    return err;
+  }
+  async function sbFetch(path, options){
+    options = options || {};
+    var init = {
+      method: options.method || "GET",
+      headers: sbHeaders(options.token),
+      cache: "no-store"
+    };
+    if (options.body !== undefined) init.body = JSON.stringify(options.body);
+    var response;
+    try {
+      response = await fetch(SUPABASE_URL + path, init);
+    } catch (err) {
+      var net = new Error("No se pudo conectar con el servidor de cuentas. Revisa tu conexión.");
+      net.code = "network";
+      throw net;
+    }
+    var text = "";
+    try { text = await response.text(); } catch (err) { text = ""; }
+    var data = null;
+    if (text) { try { data = JSON.parse(text); } catch (err) { data = { message: text }; } }
+    if (!response.ok) throw sbError(data, response.status);
+    return data;
+  }
+  function sbTokenPayload(data){
+    if (!data) return null;
+    if (data.access_token) return data;
+    if (data.session && data.session.access_token) return data.session;
+    return null;
+  }
+  function storeRemoteSession(data, remember, fallback){
+    var payload = sbTokenPayload(data) || {};
+    var user = (data && data.user) || payload.user || (fallback ? {
+      id: fallback.uid,
+      email: fallback.email,
+      user_metadata: { name: fallback.name },
+      created_at: new Date(fallback.createdAt || Date.now()).toISOString()
+    } : null);
+    if (!user || !user.id) throw new Error("La cuenta no devolvió una sesión válida.");
+    var expiresAt = Number(payload.expires_at ? payload.expires_at * 1000 : 0);
+    if (!expiresAt) expiresAt = Date.now() + (Number(payload.expires_in) || 3600) * 1000;
+    var meta = user.user_metadata || {};
+    var session = {
+      mode: "remote",
+      uid: user.id,
+      email: user.email || (fallback ? fallback.email : ""),
+      name: String(meta.name || meta.full_name || meta.user_name || String(user.email || "").split("@")[0]),
+      accessToken: payload.access_token || (fallback ? fallback.accessToken : ""),
+      refreshToken: payload.refresh_token || (fallback ? fallback.refreshToken : ""),
+      exp: expiresAt,
+      createdAt: Date.parse(user.created_at || "") || (fallback ? fallback.createdAt : 0) || Date.now(),
+      remember: remember !== false
+    };
+    LS.del(SESSION_KEY);
+    SS.del(SESSION_KEY);
+    var target = session.remember ? LS : SS;
+    if (!target.set(SESSION_KEY, session)) throw new Error("No se pudo guardar la sesión en este navegador.");
+    LS.set(LAST_ID_KEY, session.email);
+    return session;
+  }
+  async function sbRefreshSession(session){
+    var data = await sbFetch("/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      body: { refresh_token: session.refreshToken }
+    });
+    return storeRemoteSession(data, session.remember, session);
+  }
+  async function sbAccessToken(){
+    var session = currentSession();
+    if (!session || session.mode !== "remote") throw new Error("La sesión ha caducado. Vuelve a entrar.");
+    if (!session.exp || Date.now() < session.exp - 60000) return session.accessToken;
+    try {
+      return (await sbRefreshSession(session)).accessToken;
+    } catch (err) {
+      clearSession();
+      updateNav();
+      if (dashOpen()) closeDash();
+      throw new Error("Tu sesión ha caducado. Vuelve a entrar.");
+    }
+  }
+  function remoteAccount(){
+    var session = currentSession();
+    if (!session || session.mode !== "remote") return null;
+    var profile = LS.get(PROFILE_PREFIX + session.uid, null) || {};
+    return {
+      id: session.uid,
+      name: session.name || profile.name || "Voltrix",
+      email: session.email || "",
+      createdAt: Number(session.createdAt || profile.createdAt || 0),
+      license: profile.license || null,
+      downloads: Number(profile.downloads || 0),
+      lastDownloadAt: profile.lastDownloadAt || null,
+      remote: true
+    };
+  }
+  function saveRemoteProfile(account){
+    var session = currentSession();
+    if (!session || session.mode !== "remote") return false;
+    var profile = LS.get(PROFILE_PREFIX + session.uid, null) || {};
+    profile.license = account.license || null;
+    profile.downloads = Number(account.downloads || 0);
+    profile.lastDownloadAt = account.lastDownloadAt || null;
+    profile.createdAt = Number(account.createdAt || profile.createdAt || Date.now());
+    if (account.name && account.name !== session.name) {
+      session.name = account.name;
+      var target = session.remember ? LS : SS;
+      target.set(SESSION_KEY, session);
+    }
+    return LS.set(PROFILE_PREFIX + session.uid, profile);
+  }
+  function authRedirectUrl(){
+    // Siempre la carpeta de la web, no el archivo: así coincide con Site URL
+    // tanto en GitHub Pages (/Voltrix/) como en local (http://127.0.0.1:8766/).
+    return location.origin + location.pathname.replace(/[^/]*$/, "");
+  }
+  async function sbRegister(name, email, password){
+    var redirectTo = authRedirectUrl();
+    var data = await sbFetch("/auth/v1/signup?redirect_to=" + encodeURIComponent(redirectTo), {
+      method: "POST",
+      body: { email: String(email || "").trim(), password: password, data: { name: String(name || "").trim() } }
+    });
+    var payload = sbTokenPayload(data);
+    if (payload && payload.access_token) {
+      storeRemoteSession(payload, true);
+      guardReset();
+      return remoteAccount();
+    }
+    if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      throw sbError({ message: "User already registered" }, 400);
+    }
+    return { pending: true, name: String(name || "").trim(), email: String(email || "").trim() };
+  }
+  async function sbLogin(identifier, password, remember){
+    guardCheck();
+    var email = String(identifier || "").trim();
+    if (!isEmail(email)) throw new Error("Entra con el correo de tu cuenta (no con el nombre).");
+    var data;
+    try {
+      data = await sbFetch("/auth/v1/token?grant_type=password", {
+        method: "POST",
+        body: { email: email, password: password }
+      });
+    } catch (err) {
+      guardFail();
+      throw err;
+    }
+    guardReset();
+    storeRemoteSession(data, remember !== false);
+    var account = remoteAccount();
+    if (!account) throw new Error("No se pudo iniciar la sesión.");
+    return account;
+  }
+  async function sbRecover(email){
+    var redirectTo = authRedirectUrl();
+    await sbFetch("/auth/v1/recover?redirect_to=" + encodeURIComponent(redirectTo), {
+      method: "POST",
+      body: { email: String(email || "").trim() }
+    });
+  }
+  async function sbResendConfirmation(email){
+    var redirectTo = authRedirectUrl();
+    await sbFetch("/auth/v1/resend?redirect_to=" + encodeURIComponent(redirectTo), {
+      method: "POST",
+      body: { type: "signup", email: String(email || "").trim() }
+    });
+  }
+  async function sbUpdateUser(data){
+    var token = await sbAccessToken();
+    return sbFetch("/auth/v1/user", { method: "PUT", token: token, body: data });
+  }
+  function readHashAuth(){
+    if (!location.hash || location.hash.length < 2) return null;
+    var params = new URLSearchParams(location.hash.slice(1));
+    var type = params.get("type");
+    var error = params.get("error_description") || params.get("error");
+    if (!type && !error) return null;
+    return {
+      type: type || "",
+      accessToken: params.get("access_token") || "",
+      refreshToken: params.get("refresh_token") || "",
+      expiresIn: Number(params.get("expires_in") || 3600),
+      error: error || ""
+    };
+  }
+  function clearAuthHash(){
+    if (!location.hash) return;
+    try { history.replaceState(null, "", location.pathname + location.search); }
+    catch (err) { location.hash = ""; }
+  }
+  async function sbBoot(){
+    var session = LS.get(SESSION_KEY, null) || SS.get(SESSION_KEY, null);
+    if (!session || session.mode !== "remote") return;
+    if (session.exp && Date.now() < session.exp - 60000) return;
+    try { await sbRefreshSession(session); }
+    catch (err) { clearSession(); }
+  }
+  async function handleAuthHash(){
+    var hash = readHashAuth();
+    if (!hash) return;
+    clearAuthHash();
+    if (hash.error) {
+      toast("Enlace no válido", "El enlace ha caducado o ya se usó. Pide uno nuevo.", "bad", 8000);
+      return;
+    }
+    if (hash.type === "recovery") {
+      recoveryState = hash;
+      openAuthForced("recovery");
+      return;
+    }
+    if (hash.type === "signup" || hash.type === "email_change" || hash.type === "magiclink") {
+      try {
+        var user = await sbFetch("/auth/v1/user", { token: hash.accessToken });
+        storeRemoteSession({
+          access_token: hash.accessToken,
+          refresh_token: hash.refreshToken,
+          expires_in: hash.expiresIn,
+          user: user
+        }, true);
+        updateNav();
+        openDash("resumen");
+        toast("Correo confirmado", "Tu cuenta de Voltrix ya está activa.", "good");
+      } catch (err) {
+        toast("Enlace caducado", "Vuelve a entrar o pide otro correo.", "bad");
+      }
+    }
+  }
+
   async function registerAccount(name, email, password){
+    if (REMOTE_AUTH) return sbRegister(name, email, password);
     if (!cryptoReady()) throw new Error("Este navegador no permite crear cuentas de forma segura. Abre la web por HTTPS.");
     var list = loadAccounts();
     var emailKey = email.trim().toLowerCase();
@@ -1526,6 +1825,7 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
   }
 
   async function loginAccount(identifier, password, remember){
+    if (REMOTE_AUTH) return sbLogin(identifier, password, remember);
     if (!cryptoReady()) throw new Error("Este navegador no permite iniciar sesión de forma segura. Abre la web por HTTPS.");
     guardCheck();
     var id = identifier.trim().toLowerCase();
@@ -1754,23 +2054,26 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     document.body.classList.toggle("lock", authOpen() || dashOpen());
   }
   function switchAuthTab(mode){
-    var login = $("loginForm"), register = $("registerForm");
-    var tabs = document.querySelectorAll("[data-auth-tab]");
-    var isLogin = mode !== "register";
-    login.hidden = !isLogin;
-    register.hidden = isLogin;
-    Array.prototype.forEach.call(tabs, function(tab){
-      var on = tab.getAttribute("data-auth-tab") === (isLogin ? "login" : "register");
-      tab.classList.toggle("on", on);
-      tab.setAttribute("aria-selected", on ? "true" : "false");
-    });
+    var forms = { login: $("loginForm"), register: $("registerForm"), recovery: $("recoveryForm") };
+    var target = forms[mode] ? mode : "login";
+    for (var key in forms) if (forms[key]) forms[key].hidden = key !== target;
+    var tabs = document.querySelector(".auth-tabs");
+    if (tabs) tabs.style.display = target === "recovery" ? "none" : "";
+    if (target !== "recovery") {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-auth-tab]"), function(tab){
+        var on = tab.getAttribute("data-auth-tab") === target;
+        tab.classList.toggle("on", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
     showError($("loginError"), "");
     showError($("regError"), "");
-    var focus = isLogin ? $("loginId") : $("regName");
+    showError($("recError"), "");
+    if ($("resendConfirm")) $("resendConfirm").hidden = true;
+    var focus = target === "register" ? $("regName") : target === "recovery" ? $("recPass") : $("loginId");
     setTimeout(function(){ if (focus && authOpen()) focus.focus(); }, 80);
   }
-  function openAuth(mode){
-    if (getAccount()) { openDash("resumen"); return; }
+  function openAuthForced(mode){
     lastFocus = document.activeElement;
     var modal = $("authModal");
     $("loginId").value = LS.get(LAST_ID_KEY, "");
@@ -1778,6 +2081,10 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     modal.setAttribute("aria-hidden", "false");
     switchAuthTab(mode || "login");
     syncBodyLock();
+  }
+  function openAuth(mode){
+    if (getAccount()) { openDash("resumen"); return; }
+    openAuthForced(mode);
   }
   function closeAuth(){
     var modal = $("authModal");
@@ -1823,6 +2130,10 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     syncBodyLock();
   }
   function logout(){
+    var session = currentSession();
+    if (REMOTE_AUTH && session && session.accessToken) {
+      sbFetch("/auth/v1/logout", { method: "POST", token: session.accessToken, body: {} }).catch(function(){});
+    }
     clearSession();
     updateNav();
     closeDash();
@@ -1863,7 +2174,8 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     $("helloName").textContent = name.split(/\s+/)[0];
     $("profileName").value = account.name;
     $("profileEmail").value = account.email;
-    $("accountSince").textContent = "Cuenta creada el " + fmtDate(account.createdAt) + " · guardada solo en este navegador.";
+    $("profileEmail").readOnly = !!REMOTE_AUTH;
+    $("accountSince").textContent = "Cuenta creada el " + fmtDate(account.createdAt) + (REMOTE_AUTH ? " · sincronizada con Supabase." : " · guardada solo en este navegador.");
     renderLicense(account);
     renderDownloads();
   }
@@ -2146,14 +2458,31 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
      Perfil, contraseña y baja
      ============================================================ */
   function bindProfile(){
-    $("profileForm").addEventListener("submit", function(event){
+    $("profileForm").addEventListener("submit", async function(event){
       event.preventDefault();
       showError($("profileError"), "");
       var account = getAccount();
       if (!account) return;
       var name = $("profileName").value.trim();
-      var email = $("profileEmail").value.trim();
       if (!validName(name)) { showError($("profileError"), "El nombre debe tener entre 3 y 20 caracteres."); return; }
+      if (REMOTE_AUTH) {
+        var button = $("profileSubmit");
+        busy(button, true, "Guardando…");
+        try {
+          await sbUpdateUser({ data: { name: name } });
+          account.name = name;
+          if (!saveRemoteProfile(account)) throw new Error("No se pudo guardar el perfil en este navegador.");
+          LS.set(LAST_ID_KEY, account.email);
+          renderAll();
+          toast("Perfil actualizado", "Tu nombre se ha guardado en tu cuenta.", "good");
+        } catch (err) {
+          showError($("profileError"), err.message || "No se pudo guardar el perfil.");
+        } finally {
+          busy(button, false);
+        }
+        return;
+      }
+      var email = $("profileEmail").value.trim();
       if (!isEmail(email)) { showError($("profileError"), "Escribe un correo válido."); return; }
       var list = loadAccounts();
       var nameKey = name.toLowerCase(), emailKey = email.toLowerCase();
@@ -2188,13 +2517,25 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
       var button = $("passwordSubmit");
       busy(button, true, "Guardando…");
       try {
-        var currentHash = await derivePassword(current, account.salt, account.iterations || PBKDF2_ITERATIONS);
-        if (!safeEqual(currentHash, account.hash)) { showError($("passwordError"), "La contraseña actual no es correcta."); return; }
-        var salt = bytesToB64(crypto.getRandomValues(new Uint8Array(16)));
-        account.salt = salt;
-        account.iterations = PBKDF2_ITERATIONS;
-        account.hash = await derivePassword(next, salt, PBKDF2_ITERATIONS);
-        if (!updateAccount(account)) throw new Error("No se pudo guardar la contraseña.");
+        if (REMOTE_AUTH) {
+          var session = currentSession();
+          if (!session) throw new Error("La sesión ha caducado. Vuelve a entrar.");
+          try {
+            await sbLogin(session.email, current, session.remember);
+          } catch (err) {
+            if (err && err.code === "invalid_credentials") throw new Error("La contraseña actual no es correcta.");
+            throw err;
+          }
+          await sbUpdateUser({ password: next });
+        } else {
+          var currentHash = await derivePassword(current, account.salt, account.iterations || PBKDF2_ITERATIONS);
+          if (!safeEqual(currentHash, account.hash)) { showError($("passwordError"), "La contraseña actual no es correcta."); return; }
+          var salt = bytesToB64(crypto.getRandomValues(new Uint8Array(16)));
+          account.salt = salt;
+          account.iterations = PBKDF2_ITERATIONS;
+          account.hash = await derivePassword(next, salt, PBKDF2_ITERATIONS);
+          if (!updateAccount(account)) throw new Error("No se pudo guardar la contraseña.");
+        }
         $("currentPass").value = "";
         $("newPass").value = "";
         $("newPass2").value = "";
@@ -2226,16 +2567,40 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
       var button = $("deleteSubmit");
       busy(button, true, "Eliminando…");
       try {
-        var hash = await derivePassword(password, account.salt, account.iterations || PBKDF2_ITERATIONS);
-        if (!safeEqual(hash, account.hash)) { showError($("deleteError"), "La contraseña no es correcta."); return; }
-        var list = loadAccounts().filter(function(item){ return item.id !== account.id; });
-        if (!LS.set(ACCOUNTS_KEY, list)) throw new Error("No se pudo eliminar la cuenta del almacenamiento.");
-        clearSession();
-        updateNav();
-        closeDash();
-        $("deleteForm").hidden = true;
-        $("deletePass").value = "";
-        toast("Cuenta eliminada", "Se han borrado tus datos de este navegador.", "info");
+        if (REMOTE_AUTH) {
+          var session = currentSession();
+          if (!session) throw new Error("La sesión ha caducado. Vuelve a entrar.");
+          try {
+            await sbLogin(session.email, password, session.remember);
+          } catch (err) {
+            if (err && err.code === "invalid_credentials") throw new Error("La contraseña no es correcta.");
+            throw err;
+          }
+          var fresh = currentSession();
+          await sbFetch("/rest/v1/rpc/delete_my_account", {
+            method: "POST",
+            token: fresh ? fresh.accessToken : session.accessToken,
+            body: {}
+          });
+          LS.del(PROFILE_PREFIX + session.uid);
+          clearSession();
+          updateNav();
+          closeDash();
+          $("deleteForm").hidden = true;
+          $("deletePass").value = "";
+          toast("Cuenta eliminada", "Tu cuenta de Voltrix y sus datos se han eliminado.", "info");
+        } else {
+          var hash = await derivePassword(password, account.salt, account.iterations || PBKDF2_ITERATIONS);
+          if (!safeEqual(hash, account.hash)) { showError($("deleteError"), "La contraseña no es correcta."); return; }
+          var list = loadAccounts().filter(function(item){ return item.id !== account.id; });
+          if (!LS.set(ACCOUNTS_KEY, list)) throw new Error("No se pudo eliminar la cuenta del almacenamiento.");
+          clearSession();
+          updateNav();
+          closeDash();
+          $("deleteForm").hidden = true;
+          $("deletePass").value = "";
+          toast("Cuenta eliminada", "Se han borrado tus datos de este navegador.", "info");
+        }
       } catch (err) {
         showError($("deleteError"), err.message || "No se pudo eliminar la cuenta.");
       } finally {
@@ -2275,8 +2640,44 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
         btn.setAttribute("aria-label", show ? "Ocultar contraseña" : "Mostrar contraseña");
       });
     });
-    $("forgotBtn").addEventListener("click", function(){
-      toast("Cuentas locales", "Si olvidaste la contraseña, crea una cuenta nueva o pide ayuda en el Discord de Voltrix.", "info", 6000);
+    $("forgotBtn").addEventListener("click", async function(){
+      if (!REMOTE_AUTH) {
+        toast("Cuentas locales", "Si olvidaste la contraseña, crea una cuenta nueva o pide ayuda en el Discord de Voltrix.", "info", 6000);
+        return;
+      }
+      showError($("loginError"), "");
+      var email = $("loginId").value.trim();
+      if (!isEmail(email)) {
+        showError($("loginError"), "Escribe tu correo arriba y pulsa otra vez en «¿Olvidaste tu contraseña?».");
+        $("loginId").focus();
+        return;
+      }
+      var btn = $("forgotBtn");
+      busy(btn, true, "Enviando…");
+      try {
+        await sbRecover(email);
+        toast("Correo enviado", "Si existe una cuenta con ese correo, recibirás un enlace para cambiar la contraseña. Revisa también el spam.", "info", 8000);
+      } catch (err) {
+        showError($("loginError"), err.message || "No se pudo enviar el correo.");
+      } finally {
+        busy(btn, false);
+      }
+    });
+    $("resendConfirm").addEventListener("click", async function(){
+      showError($("loginError"), "");
+      var email = $("loginId").value.trim();
+      if (!isEmail(email)) { showError($("loginError"), "Escribe tu correo arriba para reenviar la confirmación."); return; }
+      var btn = $("resendConfirm");
+      busy(btn, true, "Enviando…");
+      try {
+        await sbResendConfirmation(email);
+        btn.hidden = true;
+        toast("Correo reenviado", "Revisa tu bandeja de entrada y la carpeta de spam.", "good", 7000);
+      } catch (err) {
+        showError($("loginError"), err.message || "No se pudo reenviar el correo.");
+      } finally {
+        busy(btn, false);
+      }
     });
     $("termsBtn").addEventListener("click", function(event){
       event.preventDefault();
@@ -2302,6 +2703,7 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
         $("loginPass").value = "";
       } catch (err) {
         showError($("loginError"), err.message || "No se pudo iniciar sesión.");
+        if (err && err.code === "email_not_confirmed") $("resendConfirm").hidden = false;
       } finally {
         busy(button, false);
       }
@@ -2324,6 +2726,12 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
       busy(button, true, "Creando…");
       try {
         var account = await registerAccount(name, email, password);
+        if (account && account.pending) {
+          $("loginId").value = email;
+          switchAuthTab("login");
+          toast("Confirma tu correo", "Te hemos enviado un enlace a " + email + ". Ábrelo para activar la cuenta.", "info", 9000);
+          return;
+        }
         closeAuth();
         updateNav();
         openDash("resumen");
@@ -2333,6 +2741,43 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
         $("regTerms").checked = false;
       } catch (err) {
         showError($("regError"), err.message || "No se pudo crear la cuenta.");
+      } finally {
+        busy(button, false);
+      }
+    });
+
+    $("recoveryForm").addEventListener("submit", async function(event){
+      event.preventDefault();
+      showError($("recError"), "");
+      var next = $("recPass").value;
+      var repeat = $("recPass2").value;
+      var problem = passwordProblem(next);
+      if (problem) { showError($("recError"), problem); return; }
+      if (next !== repeat) { showError($("recError"), "Las contraseñas no coinciden."); return; }
+      if (!recoveryState || !recoveryState.accessToken) {
+        showError($("recError"), "El enlace ha caducado. Pide otro correo de recuperación.");
+        return;
+      }
+      var button = $("recSubmit");
+      busy(button, true, "Guardando…");
+      try {
+        await sbFetch("/auth/v1/user", { method: "PUT", token: recoveryState.accessToken, body: { password: next } });
+        var user = await sbFetch("/auth/v1/user", { token: recoveryState.accessToken });
+        storeRemoteSession({
+          access_token: recoveryState.accessToken,
+          refresh_token: recoveryState.refreshToken,
+          expires_in: recoveryState.expiresIn,
+          user: user
+        }, true);
+        recoveryState = null;
+        $("recPass").value = "";
+        $("recPass2").value = "";
+        closeAuth();
+        updateNav();
+        openDash("resumen");
+        toast("Contraseña actualizada", "Ya puedes entrar con tu nueva contraseña.", "good");
+      } catch (err) {
+        showError($("recError"), err.message || "No se pudo guardar la contraseña.");
       } finally {
         busy(button, false);
       }
@@ -2418,7 +2863,25 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     $("quickDownload").addEventListener("click", trackDownload);
   }
 
-  function init(){
+  function applyRemoteCopy(){
+    if (!REMOTE_AUTH) return;
+    if ($("authNoteText")) $("authNoteText").textContent = "Cuenta Voltrix: entra desde cualquier dispositivo. La key se vincula en cada equipo.";
+    if ($("accountLead")) $("accountLead").textContent = "Gestiona tu cuenta. Tus datos se sincronizan entre dispositivos.";
+    if ($("deleteLead")) $("deleteLead").textContent = "Elimina tu cuenta de Voltrix y la key guardada en este dispositivo. Tu instalación y tu key real no se tocan.";
+    if ($("licenseStoreNote")) $("licenseStoreNote").textContent = "La key se guarda en este dispositivo; tu cuenta se sincroniza. Puedes vincular la misma key en cada equipo donde uses la web.";
+    if ($("loginIdLabel")) $("loginIdLabel").textContent = "Correo";
+    if ($("loginId")) $("loginId").placeholder = "tu@correo.com";
+    if ($("emailHint")) $("emailHint").hidden = false;
+    if ($("profileEmail")) $("profileEmail").readOnly = true;
+  }
+
+  async function init(){
+    if (REMOTE_AUTH) {
+      await sbBoot();
+    } else {
+      var stale = LS.get(SESSION_KEY, null) || SS.get(SESSION_KEY, null);
+      if (stale && stale.mode === "remote") clearSession();
+    }
     migrateAccounts();
     var cached = LS.get(POLICY_KEY, null);
     if (cached && typeof cached === "object") policyState = cached;
@@ -2427,6 +2890,8 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     bindAuth();
     bindDashboard();
     bindProfile();
+    applyRemoteCopy();
+    if (REMOTE_AUTH) await handleAuthHash();
     if (getAccount()) {
       renderAll();
     }
