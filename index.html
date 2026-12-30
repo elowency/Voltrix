@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -139,6 +139,8 @@ header{position:fixed;top:14px;left:0;right:0;z-index:50}
 .links a.on .ic{color:var(--sky);opacity:1}
 
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lang-toggle{height:38px;min-width:42px;border:1px solid rgba(255,255,255,.10);border-radius:10px;background:rgba(255,255,255,.035);color:var(--tx2);font-size:11px;font-weight:800;letter-spacing:.08em;cursor:pointer;transition:.18s var(--ease)}
+.lang-toggle:hover{border-color:rgba(22,139,255,.35);color:var(--tx);background:rgba(22,139,255,.08)}
 .auth-chip{
   display:inline-flex;align-items:center;gap:9px;height:38px;
   padding:0 14px 0 6px;border-radius:999px;
@@ -925,7 +927,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
 <symbol id="queue" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
 </svg>
 
-<a class="skip-link" href="#inicio">Saltar al contenido</a>
+<a class="skip-link" href="#inicio" data-i18n="skip">Skip to content</a>
 
 <header>
 <nav class="nav" aria-label="Principal">
@@ -935,19 +937,20 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
     <span class="ver-tag">4.0</span>
   </a>
   <div class="links" id="links">
-    <a href="#inicio" class="on" aria-current="page"><svg class="ic"><use href="#home"/></svg>Inicio</a>
-    <a href="#funciones"><svg class="ic"><use href="#grid"/></svg>Funciones</a>
-    <a href="#creadores"><svg class="ic"><use href="#users"/></svg>Creadores</a>
-    <a href="#descargas"><svg class="ic"><use href="#dl"/></svg>Descargas</a>
-    <a href="#soporte"><svg class="ic"><use href="#help"/></svg>Soporte</a>
-    <a href="#acerca"><svg class="ic"><use href="#info"/></svg>Acerca de</a>
+    <a href="#inicio" class="on" aria-current="page" data-i18n="nav.home"><svg class="ic"><use href="#home"/></svg>Home</a>
+    <a href="#funciones" data-i18n="nav.features"><svg class="ic"><use href="#grid"/></svg>Features</a>
+    <a href="#creadores" data-i18n="nav.creators"><svg class="ic"><use href="#users"/></svg>Creators</a>
+    <a href="#descargas" data-i18n="nav.downloads"><svg class="ic"><use href="#dl"/></svg>Downloads</a>
+    <a href="#soporte" data-i18n="nav.support"><svg class="ic"><use href="#help"/></svg>Support</a>
+    <a href="#acerca" data-i18n="nav.about"><svg class="ic"><use href="#info"/></svg>About</a>
   </div>
   <div class="nav-actions">
     <button class="auth-chip" id="navAuth" type="button" aria-label="Entrar">
       <span class="chip-ic" id="navAuthIcon" aria-hidden="true"><svg class="ic"><use href="#user"/></svg></span>
-      <span class="chip-label" id="navAuthLabel">Entrar</span>
+      <span class="chip-label" id="navAuthLabel" data-i18n="nav.login">Sign in</span>
     </button>
-    <a class="join" href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener"><svg class="ic f"><use href="#dc"/></svg>Únete al Discord<svg class="ic"><use href="#ar"/></svg></a>
+    <a class="join" href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener" data-i18n="nav.join"><svg class="ic f"><use href="#dc"/></svg>Join Discord<svg class="ic"><use href="#ar"/></svg></a>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Change language" title="English / Español">EN</button>
     <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><svg class="ic"><use href="#grid"/></svg></button>
   </div>
 </nav>
@@ -956,17 +959,17 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
 <main class="wrap">
 <section id="inicio" class="hero">
   <div class="hero-copy">
-    <div class="hero-status"><i></i>VOLTRIX 4.0 · Ya disponible</div>
+    <div class="hero-status" data-i18n="hero.status"><i></i>VOLTRIX 4.0 · Available now</div>
     <div class="hero-title-row">
       <h1>VOLTRIX</h1>
       <span class="hero-ver">4.0</span>
     </div>
-    <p class="lead">V-Games, cola Orbs Queue y catálogo V-Extract en un entorno de cristal oscuro para Windows. Local, ligero y bajo tu control.</p>
+    <p class="lead" data-i18n="hero.lead">V-Games, Orbs Queue and the V-Extract catalog in a dark glass environment for Windows. Local, lightweight and under your control.</p>
     <div class="cta">
-      <a class="btn p" id="heroDlBtn" href="#descargas"><svg class="ic"><use href="#dl"/></svg>Descargar ahora<svg class="ic"><use href="#ar"/></svg></a>
-      <a class="btn" id="heroFeatBtn" href="#funciones"><svg class="ic" style="color:var(--sky)"><use href="#book"/></svg>Explorar funciones<svg class="ic"><use href="#ar"/></svg></a>
+      <a class="btn p" id="heroDlBtn" href="#descargas" data-i18n="hero.download"><svg class="ic"><use href="#dl"/></svg>Download now<svg class="ic"><use href="#ar"/></svg></a>
+      <a class="btn" id="heroFeatBtn" href="#funciones" data-i18n="hero.features"><svg class="ic" style="color:var(--sky)"><use href="#book"/></svg>Explore features<svg class="ic"><use href="#ar"/></svg></a>
     </div>
-    <p class="hero-trust"><svg class="ic"><use href="#shield"/></svg>Licencia Ed25519 verificada offline · Windows 10 (22H2) y Windows 11</p>
+    <p class="hero-trust" data-i18n="hero.trust"><svg class="ic"><use href="#shield"/></svg>Offline-verified Ed25519 license · Windows 10 (22H2) and Windows 11</p>
   </div>
 
   <div class="showcase-stage">
@@ -1001,16 +1004,16 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
 </div>
 
 <section id="funciones" class="s">
-  <div class="tag">Funciones</div>
-  <h2 class="rv">Todo lo que necesitas, <em>en un solo lugar</em></h2>
-  <p class="sub rv">Voltrix 4.0 reúne tus perfiles detectables, tu cola de sesiones y un catálogo Steam indexado en una aplicación de escritorio rápida y minimalista.</p>
+  <div class="tag" data-i18n="features.tag">Features</div>
+  <h2 class="rv" data-i18n="features.title">Everything you need, <em>in one place</em></h2>
+  <p class="sub rv" data-i18n="features.sub">VOLTRIX 4.0 brings together detectable profiles, your session queue and an indexed Steam catalog in one fast, minimal desktop application.</p>
   <div class="feat">
-    <article class="fc rv" id="feat-vgames"><div class="ic-box"><svg class="ic"><use href="#grid"/></svg></div><h3>V-Games</h3><p>Explora miles de perfiles y lanzamientos compatibles por plataforma, guarda favoritos, revisa carátulas y gestiona procesos locales sin desorden.</p></article>
-    <article class="fc rv" id="feat-queue"><div class="ic-box"><svg class="ic"><use href="#queue"/></svg></div><h3>Orbs Queue</h3><p>Administra sesiones en espera, en ejecución, pausadas o completadas con temporizador real y rotación automática entre perfiles.</p></article>
-    <article class="fc rv" id="feat-vextract"><div class="ic-box"><svg class="ic"><use href="#wrench"/></svg></div><h3>V-Extract</h3><p>Entorno integrado con 281.466 aplicaciones de Steam indexadas para inspeccionar metadatos y preparar perfiles listos para V-Games.</p></article>
-    <article class="fc rv" id="feat-missions"><div class="ic-box"><svg class="ic f"><use href="#dc"/></svg></div><h3>Discord Missions</h3><p>Consulta el feed público de campañas activas y sus recompensas, y envía juegos compatibles directo a Orbs Queue sin iniciar sesión en Discord.</p></article>
-    <article class="fc rv" id="feat-license"><div class="ic-box"><svg class="ic"><use href="#shield"/></svg></div><h3>Licencia Ed25519</h3><p>Tu key se valida mediante una política firmada criptográficamente, incluso offline. La cuenta web con Supabase guarda tu acceso de forma opcional.</p></article>
-    <article class="fc rv" id="feat-local"><div class="ic-box"><svg class="ic"><use href="#key"/></svg></div><h3>Todo bajo tu control</h3><p>Tus perfiles, historial y preferencias viven en tu equipo. Sin Discord RPC ficticio ni tokens invasivos; tú decides cada ajuste.</p></article>
+    <article class="fc rv" id="feat-vgames"><div class="ic-box"><svg class="ic"><use href="#grid"/></svg></div><h3>V-Games</h3><p data-i18n="feature.vgames">Explore thousands of profiles and compatible releases by platform, save favorites, review artwork and manage local processes without clutter.</p></article>
+    <article class="fc rv" id="feat-queue"><div class="ic-box"><svg class="ic"><use href="#queue"/></svg></div><h3>Orbs Queue</h3><p data-i18n="feature.queue">Manage waiting, running, paused and completed sessions with real timers and automatic profile rotation.</p></article>
+    <article class="fc rv" id="feat-vextract"><div class="ic-box"><svg class="ic"><use href="#wrench"/></svg></div><h3>V-Extract</h3><p data-i18n="feature.vextract">Integrated environment with 281,466 indexed Steam applications for inspecting metadata and preparing profiles ready for V-Games.</p></article>
+    <article class="fc rv" id="feat-missions"><div class="ic-box"><svg class="ic f"><use href="#dc"/></svg></div><h3>Discord Missions</h3><p data-i18n="feature.missions">Check public active campaign feeds and rewards, and send compatible games directly to Orbs Queue without signing in to Discord.</p></article>
+    <article class="fc rv" id="feat-license"><div class="ic-box"><svg class="ic"><use href="#shield"/></svg></div><h3 data-i18n="feature.licenseTitle">Ed25519 License</h3><p data-i18n="feature.license">Your key is validated through a cryptographically signed policy, even offline. The optional Supabase account keeps your access convenient.</p></article>
+    <article class="fc rv" id="feat-local"><div class="ic-box"><svg class="ic"><use href="#key"/></svg></div><h3 data-i18n="feature.controlTitle">Everything under your control</h3><p data-i18n="feature.control">Your profiles, history and preferences live on your computer. No fake Discord RPC or invasive tokens; every setting stays under your control.</p></article>
   </div>
   <p class="note rv">Voltrix funciona mediante entornos y procesos locales legítimos, sin solicitar tokens ni contraseñas de Discord.</p>
 </section>
@@ -1018,8 +1021,8 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
 <section id="creadores" class="s">
   <div class="creators-head">
     <div>
-      <div class="tag">Creadores &amp; Comunidad</div>
-      <h2 class="rv">Detrás de Voltrix 4.0 hay <em>personas reales</em></h2>
+      <div class="tag" data-i18n="creators.tag">Creators &amp; Community</div>
+      <h2 class="rv" data-i18n="creators.title">Behind VOLTRIX 4.0 are <em>real people</em></h2>
       <p class="sub rv">Equipo de desarrollo y beta testers con perfiles y avatares sincronizados con Discord.</p>
     </div>
     <div class="creators-actions rv">
@@ -1130,8 +1133,8 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
 
     <div class="beta rv">
       <div class="beta-head">
-        <h3>Beta testers (16)</h3>
-        <p>Gracias por probar nuestras versiones beta, detectar errores y acompañar el crecimiento de VOLTRIX.</p>
+        <h3 data-i18n="creators.betaTitle">Beta testers (16)</h3>
+        <p data-i18n="creators.betaText">Thank you for testing our beta versions, reporting errors and supporting the growth of VOLTRIX.</p>
       </div>
       <div class="beta-row">
         <a class="beta-chip" href="https://discord.com/users/1194334209460932641" target="_blank" rel="noopener"><span class="beta-chip-left"><img src="data:image/jpeg;base64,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" data-discord-id="1194334209460932641" alt="Avatar de @Luisao24" loading="lazy"><span class="beta-chip-meta"><span class="beta-chip-name">@Luisao24</span><span class="beta-chip-role">Beta Tester</span></span></span><svg class="ic"><use href="#up-right"/></svg></a>
@@ -1157,14 +1160,14 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
 </section>
 
 <section id="descargas" class="s">
-  <div class="tag">Descargas</div>
-  <h2 class="rv">Descarga <em>Voltrix 4.0</em></h2>
+  <div class="tag" data-i18n="downloads.tag">Downloads</div>
+  <h2 class="rv" data-i18n="downloads.title">Download <em>VOLTRIX 4.0</em></h2>
   <div class="dl">
     <div class="box rv">
-      <div class="row"><span>Versión</span><b>4.0</b></div>
-      <div class="row"><span>Tamaño</span><b id="landingBuildSize">17,8 MB</b></div>
-      <div class="row"><span>Sistema operativo</span><b>Windows 10 / 11</b></div>
-      <div class="row"><span>Requisitos mínimos</span><b>Windows 10 (22H2) o Windows 11</b></div>
+      <div class="row"><span data-i18n="downloads.version">Version</span><b>4.0</b></div>
+      <div class="row"><span data-i18n="downloads.size">Size</span><b id="landingBuildSize">66,60 MB</b></div>
+      <div class="row"><span data-i18n="downloads.system">Operating system</span><b>Windows 10 / 11</b></div>
+      <div class="row"><span data-i18n="downloads.requirements">Minimum requirements</span><b>Windows 10 (22H2) and Windows 11</b></div>
     </div>
     <div class="box dlbox rv">
       <a class="btn p" id="dlBtn" href="#descargas" target="_blank" rel="noopener"><svg class="ic"><use href="#dl"/></svg><span id="dlTxt">Descargar Voltrix</span></a>
@@ -1175,34 +1178,34 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
 </section>
 
 <section id="soporte" class="s">
-  <div class="tag">Soporte</div>
-  <h2 class="rv">¿Dudas o problemas? <em>Estamos en Discord</em></h2>
+  <div class="tag" data-i18n="support.tag">Support</div>
+  <h2 class="rv" data-i18n="support.title">Questions or problems? <em>We are on Discord</em></h2>
   <div class="support-card rv">
     <div>
-      <h3>Comunidad Voltrix</h3>
-      <p>Preguntas, reportes de errores, ideas y avisos de nuevas versiones. El equipo y los beta testers están ahí para ayudarte.</p>
+      <h3 data-i18n="support.community">VOLTRIX Community</h3>
+      <p data-i18n="support.text">Questions, bug reports, ideas and release updates. The team and beta testers are here to help.</p>
       <div class="support-perks">
-        <span><svg class="ic"><use href="#check"/></svg>Ayuda directa</span>
-        <span><svg class="ic"><use href="#check"/></svg>Anuncios primero</span>
-        <span><svg class="ic"><use href="#check"/></svg>Soporte de licencias</span>
+        <span data-i18n="support.direct"><svg class="ic"><use href="#check"/></svg>Direct help</span>
+        <span data-i18n="support.announcements"><svg class="ic"><use href="#check"/></svg>Announcements first</span>
+        <span data-i18n="support.license"><svg class="ic"><use href="#check"/></svg>License support</span>
       </div>
     </div>
-    <a class="btn p" href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener"><svg class="ic f"><use href="#dc"/></svg>Unirme al Discord</a>
+    <a class="btn p" href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener" data-i18n="support.join"><svg class="ic f"><use href="#dc"/></svg>Join Discord</a>
   </div>
 </section>
 
 <section id="acerca" class="s">
-  <div class="tag">Acerca de</div>
-  <h2 class="rv">Hecho para que tu escritorio <em>sea más limpio</em></h2>
+  <div class="tag" data-i18n="about.tag">About</div>
+  <h2 class="rv" data-i18n="about.title">Built to keep your desktop <em>cleaner</em></h2>
   <div class="about-grid">
     <div class="about rv">
-      <p>Voltrix 4.0 es una aplicación de escritorio oscura y minimalista para Windows que unifica V-Games, la cola de sesiones Orbs Queue y el catálogo Steam V-Extract en un solo entorno.</p>
-      <p>Su enfoque es claro: estética sobria, datos locales bajo tu control y verificación criptográfica de licencias sin depender de conexiones invasivas ni procesos ocultos.</p>
+      <p data-i18n="about.p1">VOLTRIX 4.0 is a dark, minimal Windows desktop application that combines V-Games, the Orbs Queue session manager and the Steam V-Extract catalog in one environment.</p>
+      <p data-i18n="about.p2">The focus is simple: sober aesthetics, local data under your control and cryptographic license verification without invasive connections or hidden processes.</p>
     </div>
     <div class="about-facts rv">
-      <div><svg class="ic"><use href="#shield"/></svg><b>Local-first</b><span>Tus perfiles y preferencias viven en tu equipo.</span></div>
-      <div><svg class="ic"><use href="#bolt"/></svg><b>Ligero</b><span>Optimizado para escritorio Windows y WebView2.</span></div>
-      <div><svg class="ic"><use href="#clock"/></svg><b>Al día</b><span>Nuevas versiones y catálogo en Discord.</span></div>
+      <div><svg class="ic"><use href="#shield"/></svg><b data-i18n="about.local">Local-first</b><span data-i18n="about.localdesc">Your profiles and preferences live on your computer.</span></div>
+      <div><svg class="ic"><use href="#bolt"/></svg><b data-i18n="about.light">Lightweight</b><span data-i18n="about.lightdesc">Optimized for Windows desktop and WebView2.</span></div>
+      <div><svg class="ic"><use href="#clock"/></svg><b data-i18n="about.updated">Up to date</b><span data-i18n="about.updateddesc">New releases and catalog updates on Discord.</span></div>
     </div>
   </div>
 </section>
@@ -1217,35 +1220,35 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
         <span>VOLTRIX</span>
         <span class="ver-tag">4.0</span>
       </a>
-      <p class="ft-tagline">Innovación. En tus manos.</p>
-      <p class="ft-desc">V-Games, cola Orbs Queue y catálogo V-Extract. Una app de escritorio de cristal oscuro pensada para Windows.</p>
-      <span class="ft-status"><i></i>v4.0 disponible</span>
+      <p class="ft-tagline" data-i18n="footer.tagline">Innovation. In your hands.</p>
+      <p class="ft-desc" data-i18n="footer.desc">V-Games, Orbs Queue and the V-Extract catalog. A dark-glass desktop app designed for Windows.</p>
+      <span class="ft-status" data-i18n="footer.status"><i></i>v4.0 available</span>
     </div>
     <div class="ft-col">
-      <h4>Producto</h4>
-      <a href="#funciones">Funciones</a>
-      <a href="#creadores">Creadores</a>
-      <a href="#descargas">Descargas</a>
-      <a href="#acerca">Acerca de</a>
+      <h4 data-i18n="footer.product">Product</h4>
+      <a href="#funciones" data-i18n="footer.features">Features</a>
+      <a href="#creadores" data-i18n="footer.creators">Creators</a>
+      <a href="#descargas" data-i18n="footer.downloads">Downloads</a>
+      <a href="#acerca" data-i18n="footer.about">About</a>
     </div>
     <div class="ft-col">
-      <h4>Comunidad</h4>
+      <h4 data-i18n="footer.community">Community</h4>
       <a href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener">Discord</a>
-      <a href="#soporte">Soporte</a>
-      <a href="https://github.com/elowency/Voltrix/releases/latest" target="_blank" rel="noopener">Novedades</a>
-      <a href="#descargas">Licencias</a>
+      <a href="#soporte" data-i18n="footer.support">Support</a>
+      <a href="https://github.com/elowency/Voltrix/releases/latest" target="_blank" rel="noopener" data-i18n="footer.news">Updates</a>
+      <a href="#descargas" data-i18n="footer.licenses">Licenses</a>
     </div>
     <div class="ft-col">
-      <h4>Proyecto</h4>
+      <h4 data-i18n="footer.project">Project</h4>
       <a href="https://github.com/elowency/Voltrix" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/elowency/Voltrix/releases" target="_blank" rel="noopener">Versiones</a>
-      <a href="#acerca">Filosofía</a>
-      <a href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener">Contacto</a>
+      <a href="https://github.com/elowency/Voltrix/releases" target="_blank" rel="noopener" data-i18n="footer.versions">Versions</a>
+      <a href="#acerca" data-i18n="footer.philosophy">Philosophy</a>
+      <a href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener" data-i18n="footer.contact">Contact</a>
     </div>
   </div>
   <div class="ft-bottom">
-    <p>© 2026 Voltrix. Todos los derechos reservados.</p>
-    <p>Hecho con cuidado para Windows 10 (22H2) y Windows 11.</p>
+    <p data-i18n="footer.rights">© 2026 VOLTRIX. All rights reserved.</p>
+    <p data-i18n="footer.made">Built with care for Windows 10 (22H2) and Windows 11.</p>
   </div>
 </div>
 </footer>
@@ -1261,9 +1264,9 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
         <span class="ver-tag">4.0</span>
       </div>
       <div>
-        <p class="auth-kicker">Cuenta Voltrix</p>
-        <h2>Tu Voltrix,<br><span>siempre a mano.</span></h2>
-        <p>Entra con tu cuenta sincronizada para vincular tu licencia, consultar su caducidad y descargar la última versión verificada.</p>
+        <p class="auth-kicker" data-i18n="auth.kicker">VOLTRIX Account</p>
+        <h2 data-i18n="auth.sideTitle">Your VOLTRIX, always within reach.</h2>
+        <p data-i18n="auth.sideText">Sign in to link your license, check expiration and download the latest verified release.</p>
         <ul class="auth-perks">
           <li><svg class="ic"><use href="#check"/></svg>Licencia y caducidad de un vistazo</li>
           <li><svg class="ic"><use href="#check"/></svg>Descarga oficial con SHA-256</li>
@@ -1275,36 +1278,36 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
     <div class="auth-panel">
       <button class="icon-btn auth-close" type="button" data-close-auth aria-label="Cerrar"><svg class="ic"><use href="#x"/></svg></button>
       <div class="auth-tabs" role="tablist" aria-label="Acceso">
-        <button type="button" class="on" data-auth-tab="login" role="tab" aria-selected="true" aria-controls="loginForm">Entrar</button>
-        <button type="button" data-auth-tab="register" role="tab" aria-selected="false" aria-controls="registerForm">Crear cuenta</button>
+        <button type="button" class="on" data-auth-tab="login" role="tab" aria-selected="true" aria-controls="loginForm" data-i18n="auth.login">Sign in</button>
+        <button type="button" data-auth-tab="register" role="tab" aria-selected="false" aria-controls="registerForm" data-i18n="auth.register">Create account</button>
       </div>
 
       <form class="auth-form" id="loginForm" role="tabpanel" novalidate>
-        <h2 id="authTitle">Bienvenido de vuelta</h2>
-        <p class="auth-sub">Entra para ver el estado de tu licencia y tus descargas.</p>
-        <label class="field" for="loginId"><span id="loginIdLabel">Correo o usuario</span>
+        <h2 id="authTitle" data-i18n="auth.welcome">Welcome back</h2>
+        <p class="auth-sub" data-i18n="auth.loginSub">Sign in to view your license status and downloads.</p>
+        <label class="field" for="loginId"><span id="loginIdLabel" data-i18n="auth.emailUser">Email or username</span>
           <input id="loginId" name="loginId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tu@correo.com" maxlength="254" required>
         </label>
-        <label class="field" for="loginPass">Contraseña
+        <label class="field" for="loginPass" data-i18n="auth.password">Password
           <span class="field-wrap">
-            <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Tu contraseña" maxlength="128" required>
+            <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="Your password" maxlength="128" required>
             <button class="eye" type="button" data-eye="loginPass" aria-label="Mostrar contraseña" aria-pressed="false"><svg class="ic"><use href="#eye"/></svg></button>
           </span>
         </label>
         <div class="auth-row">
-          <label class="check"><input type="checkbox" id="remember" name="remember"> Recordarme</label>
-          <button class="linklike" type="button" id="forgotBtn">¿Olvidaste tu contraseña?</button>
+          <label class="check"><input type="checkbox" id="remember" name="remember" data-i18n="auth.remember"> Remember me</label>
+          <button class="linklike" type="button" id="forgotBtn" data-i18n="auth.forgot">Forgot your password?</button>
         </div>
         <p class="form-error" id="loginError" role="alert"></p>
         <button class="linklike" type="button" id="resendConfirm" hidden style="margin:-2px 0 12px;font-size:13px">Reenviar correo de confirmación</button>
-        <button class="btn p auth-submit" id="loginSubmit" type="submit">Entrar</button>
-        <p class="auth-switch">¿No tienes cuenta? <button type="button" data-auth-go="register">Créala gratis</button></p>
+        <button class="btn p auth-submit" id="loginSubmit" type="submit" data-i18n="auth.login">Sign in</button>
+        <p class="auth-switch"><span data-i18n="auth.noAccount">No account?</span> <button type="button" data-auth-go="register" data-i18n="auth.createFree">Create one free</button></p>
       </form>
 
       <form class="auth-form" id="registerForm" role="tabpanel" novalidate hidden>
-        <h2>Créate una cuenta</h2>
-        <p class="auth-sub">Guarda tu key, consulta su caducidad y descarga Voltrix desde un solo sitio.</p>
-        <label class="field" for="regName">Nombre
+        <h2 data-i18n="auth.createTitle">Create an account</h2>
+        <p class="auth-sub" data-i18n="auth.createSub">Save your key, check expiration and download VOLTRIX from one place.</p>
+        <label class="field" for="regName" data-i18n="auth.name">Name
           <input id="regName" name="regName" type="text" autocomplete="nickname" placeholder="Cómo te llamas" maxlength="20" required>
         </label>
         <label class="field" for="regEmail">Correo
@@ -1330,7 +1333,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
         </label>
         <p class="form-error" id="regError" role="alert"></p>
         <button class="btn p auth-submit" id="regSubmit" type="submit">Crear cuenta</button>
-        <p class="auth-switch">¿Ya tienes cuenta? <button type="button" data-auth-go="login">Entra aquí</button></p>
+        <p class="auth-switch"><span data-i18n="auth.haveAccount">Already have an account?</span> <button type="button" data-auth-go="login" data-i18n="auth.signInHere">Sign in here</button></p>
       </form>
 
       <form class="auth-form" id="recoveryForm" novalidate hidden>
@@ -1487,8 +1490,8 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
             <article class="panel">
               <div class="panel-head"><h2>Detalles del build</h2></div>
               <div class="dl-meta">
-                <div class="meta-row"><small>Tamaño</small><b id="buildSizeText">18.636.570 bytes · 17,77 MB</b></div>
-                <div class="meta-row"><small>SHA-256</small><button class="hash-btn" id="copyHash" type="button"><span id="hashText">5CB4BDFC…DE66F8BA</span><svg class="ic"><use href="#copy"/></svg></button></div>
+                <div class="meta-row"><small data-i18n="downloads.size">Size</small><b id="buildSizeText">69.838.473 bytes · 66,60 MB</b></div>
+                <div class="meta-row"><small>SHA-256</small><button class="hash-btn" id="copyHash" type="button"><span id="hashText">BD5D9464…71CB4D9E</span><svg class="ic"><use href="#copy"/></svg></button></div>
                 <div class="meta-row"><small>Versión</small><b>4.0 · Diciembre 2026</b></div>
               </div>
             </article>
@@ -1667,14 +1670,69 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     supabaseAnonKey: "sb_publishable_KmYcfgyEt9tYfRL-kbPz7w_ZRy2azk-",
     build: {
       version: "4.0",
-      size: "69.838.908 bytes",
+      size: "69.838.473 bytes",
       sizeMb: "66,60 MB",
-      sha256: "46D0F75DFCF4F50E14285FD8E874B3F5800982BD3E90382A779665F0C5BFA347"
+      sha256: "BD5D9464BBF46255CF832592EA04C188B96A86E1FD97EC4F6015F42871CB4D9E"
     }
   };
   var CFG = Object.assign({}, DEFAULTS, window.VOLTRIX_WEB_OVERRIDES || {});
   CFG.build = Object.assign({}, DEFAULTS.build, (window.VOLTRIX_WEB_OVERRIDES || {}).build || {});
   window.VOLTRIX_WEB = CFG;
+
+  var WEB_I18N = {
+    en: {
+      "skip":"Skip to content",
+      "nav.home":"Home","nav.features":"Features","nav.creators":"Creators","nav.downloads":"Downloads","nav.support":"Support","nav.about":"About","nav.login":"Sign in","nav.join":"Join Discord",
+      "hero.status":"VOLTRIX 4.0 · Available now","hero.lead":"V-Games, Orbs Queue and the V-Extract catalog in a dark glass environment for Windows. Local, lightweight and under your control.","hero.download":"Download now","hero.features":"Explore features","hero.trust":"Offline-verified Ed25519 license · Windows 10 (22H2) and Windows 11",
+      "mini.queue":"Organize sessions in timed blocks with automatic rotation.","mini.creators":"Meet the real development team and beta testers behind the project.",
+      "impact.vgames":"V-Games in the catalog","impact.style":"Dark Glass design",
+      "features.tag":"Features","features.title":"Your profiles, sessions and catalog in one place.","features.sub":"VOLTRIX 4.0 brings together detectable profiles, your session queue and an indexed Steam catalog in one fast, minimal desktop application.",
+      "feature.vgames":"Explore thousands of profiles and compatible releases by platform, save favorites, review artwork and manage local processes without clutter.","feature.queue":"Manage waiting, running, paused and completed sessions with real timers and automatic profile rotation.","feature.vextract":"Integrated environment with 281,466 indexed Steam applications for inspecting metadata and preparing profiles ready for V-Games.","feature.missions":"Check public active campaign feeds and rewards, and send compatible games directly to Orbs Queue without signing in to Discord.","feature.licenseTitle":"Ed25519 License","feature.license":"Your key is validated through a cryptographically signed policy, even offline. The optional Supabase account keeps your access convenient.","feature.controlTitle":"Everything under your control","feature.control":"Your profiles, history and preferences live on your computer. No fake Discord RPC or invasive tokens; every setting stays under your control.","features.note":"VOLTRIX works through legitimate local environments and processes. It never requests Discord tokens or passwords.",
+      "creators.tag":"Creators & Community","creators.title":"Behind VOLTRIX 4.0 are real people","creators.betaTitle":"Beta testers (16)","creators.betaText":"Thank you for testing our beta versions, reporting errors and supporting the growth of VOLTRIX.","creators.note":"Want to join the tests? Help by reporting bugs or suggestions on Discord.",
+      "downloads.tag":"Downloads","downloads.title":"Download VOLTRIX 4.0","downloads.version":"Version","downloads.size":"Size","downloads.system":"Operating system","downloads.requirements":"Minimum requirements","downloads.download":"Download VOLTRIX","downloads.key":"Already have a key?","downloads.link":"Sign in and link it",
+      "support.tag":"Support","support.title":"Questions or problems? We are on Discord","support.community":"VOLTRIX Community","support.text":"Questions, bug reports, ideas and release updates. The team and beta testers are here to help.","support.direct":"Direct help","support.announcements":"Announcements first","support.license":"License support","support.join":"Join Discord",
+      "about.tag":"About","about.title":"Built to keep your desktop cleaner","about.p1":"VOLTRIX 4.0 is a dark, minimal Windows desktop application that combines V-Games, the Orbs Queue session manager and the Steam V-Extract catalog in one environment.","about.p2":"The focus is simple: sober aesthetics, local data under your control and cryptographic license verification without invasive connections or hidden processes.","about.local":"Local-first","about.localdesc":"Your profiles and preferences live on your computer.","about.light":"Lightweight","about.lightdesc":"Optimized for Windows desktop and WebView2.","about.updated":"Up to date","about.updateddesc":"New releases and catalog updates on Discord.",
+      "footer.tagline":"Innovation. In your hands.","footer.desc":"V-Games, Orbs Queue and the V-Extract catalog. A dark-glass desktop app designed for Windows.","footer.status":"v4.0 available","footer.product":"Product","footer.features":"Features","footer.creators":"Creators","footer.downloads":"Downloads","footer.about":"About","footer.community":"Community","footer.support":"Support","footer.news":"Updates","footer.licenses":"Licenses","footer.project":"Project","footer.versions":"Versions","footer.philosophy":"Philosophy","footer.contact":"Contact","footer.rights":"© 2026 VOLTRIX. All rights reserved.","footer.made":"Built with care for Windows 10 (22H2) and Windows 11.",
+      "auth.kicker":"VOLTRIX Account","auth.sideTitle":"Your VOLTRIX, always within reach.","auth.sideText":"Sign in to link your license, check expiration and download the latest verified release.","auth.login":"Sign in","auth.register":"Create account","auth.welcome":"Welcome back","auth.loginSub":"Sign in to view your license status and downloads.","auth.emailUser":"Email or username","auth.password":"Password","auth.passwordPlaceholder":"Your password","auth.remember":"Remember me","auth.forgot":"Forgot your password?","auth.resend":"Resend confirmation email","auth.noAccount":"No account?","auth.createFree":"Create one free","auth.createTitle":"Create an account","auth.createSub":"Save your key, check expiration and download VOLTRIX from one place.","auth.name":"Name","auth.email":"Email","auth.repeatPassword":"Repeat password","auth.createSubmit":"Create account","auth.haveAccount":"Already have an account?","auth.signInHere":"Sign in here",
+      "dash.downloads":"Downloads","dash.account":"Account","dash.logout":"Sign out","dash.quick":"Quick actions","dash.downloadExe":"Download VOLTRIX 4.0","dash.join":"Open Discord","dash.unlinked":"Not linked","dash.noKey":"No key has been linked yet.","dash.policy":"Policy status","dash.recheck":"Check again","dash.policyState":"Not checked","dash.lastCheck":"Last check","dash.downloadTitle":"The latest version.","dash.downloadText":"Official VOLTRIX download. Only the executable is distributed; private administration is not shared.","dash.verify":"Verify signed build","dash.verifyText":"The policy is verified with VOLTRIX public signature when the browser can verify it.","dash.storeNote":"The key is stored only in this browser. VOLTRIX validates it internally; the website does not need to stay open.","dash.accountLead":"Manage your account data. Everything is stored in this browser.","dash.password":"Password","dash.currentPassword":"Current password","dash.newPassword":"New password","dash.changePassword":"Change password","dash.deleteTitle":"Delete account","dash.deleteLead":"Delete your account and the key stored in this browser. It does not affect your real key or VOLTRIX installation.","dash.deleteSubmit":"Yes, delete my account"
+    },
+    es: {
+      "skip":"Saltar al contenido",
+      "nav.home":"Inicio","nav.features":"Funciones","nav.creators":"Creadores","nav.downloads":"Descargas","nav.support":"Soporte","nav.about":"Acerca de","nav.login":"Entrar","nav.join":"Únete al Discord",
+      "hero.status":"VOLTRIX 4.0 · Ya disponible","hero.lead":"V-Games, cola Orbs Queue y catálogo V-Extract en un entorno de cristal oscuro para Windows. Local, ligero y bajo tu control.","hero.download":"Descargar ahora","hero.features":"Explorar funciones","hero.trust":"Licencia Ed25519 verificada offline · Windows 10 (22H2) y Windows 11",
+      "mini.queue":"Organiza sesiones por bloques con rotación automática.","mini.creators":"El equipo de desarrollo y beta testers reales del proyecto.",
+      "impact.vgames":"V-Games en el catálogo","impact.style":"Estética Dark Glass",
+      "features.tag":"Funciones","features.title":"Tus perfiles, sesiones y catálogo en un solo lugar.","features.sub":"Voltrix 4.0 reúne tus perfiles detectables, tu cola de sesiones y un catálogo Steam indexado en una aplicación de escritorio rápida y minimalista.",
+      "feature.vgames":"Explora miles de perfiles y lanzamientos compatibles por plataforma, guarda favoritos, revisa carátulas y gestiona procesos locales sin desorden.","feature.queue":"Administra sesiones en espera, ejecución, pausa o completadas con temporizador real y rotación automática entre perfiles.","feature.vextract":"Entorno integrado con 281.466 aplicaciones de Steam indexadas para inspeccionar metadatos y preparar perfiles listos para V-Games.","feature.missions":"Consulta campañas públicas activas y sus recompensas, y envía juegos compatibles directamente a Orbs Queue sin iniciar sesión en Discord.","feature.licenseTitle":"Licencia Ed25519","feature.license":"Tu key se valida mediante una política firmada criptográficamente, incluso offline. La cuenta web opcional con Supabase mantiene el acceso convenientemente.","feature.controlTitle":"Todo bajo tu control","feature.control":"Tus perfiles, historial y preferencias viven en tu equipo. Sin Discord RPC ficticio ni tokens invasivos; tú decides cada ajuste.","features.note":"VOLTRIX funciona mediante entornos y procesos locales legítimos, sin solicitar tokens ni contraseñas de Discord.",
+      "creators.tag":"Creadores y Comunidad","creators.title":"Detrás de VOLTRIX 4.0 hay personas reales","creators.betaTitle":"Beta testers (16)","creators.betaText":"Gracias por probar nuestras versiones beta, detectar errores y acompañar el crecimiento de VOLTRIX.","creators.note":"¿Quieres unirte a las pruebas? Participa reportando errores o sugerencias en Discord.",
+      "downloads.tag":"Descargas","downloads.title":"Descarga VOLTRIX 4.0","downloads.version":"Versión","downloads.size":"Tamaño","downloads.system":"Sistema operativo","downloads.requirements":"Requisitos mínimos","downloads.download":"Descargar VOLTRIX","downloads.key":"¿Ya tienes una key?","downloads.link":"Entra y vincúlala",
+      "support.tag":"Soporte","support.title":"¿Dudas o problemas? Estamos en Discord","support.community":"Comunidad Voltrix","support.text":"Preguntas, reportes de errores, ideas y avisos de nuevas versiones. El equipo y los beta testers están aquí para ayudarte.","support.direct":"Ayuda directa","support.announcements":"Anuncios primero","support.license":"Soporte de licencias","support.join":"Únete al Discord",
+      "about.tag":"Acerca de","about.title":"Hecho para que tu escritorio sea más limpio","about.p1":"VOLTRIX 4.0 es una aplicación de escritorio oscura y minimalista para Windows que unifica V-Games, la cola de sesiones Orbs Queue y el catálogo Steam V-Extract en un solo entorno.","about.p2":"Su enfoque es claro: estética sobria, datos locales bajo tu control y verificación criptográfica de licencias sin conexiones invasivas ni procesos ocultos.","about.local":"Local-first","about.localdesc":"Tus perfiles y preferencias viven en tu equipo.","about.light":"Ligero","about.lightdesc":"Optimizado para escritorio Windows y WebView2.","about.updated":"Al día","about.updateddesc":"Nuevas versiones y catálogo en Discord.",
+      "footer.tagline":"Innovación. En tus manos.","footer.desc":"V-Games, cola Orbs Queue y catálogo V-Extract. Una app de escritorio de cristal oscuro pensada para Windows.","footer.status":"v4.0 disponible","footer.product":"Producto","footer.features":"Funciones","footer.creators":"Creadores","footer.downloads":"Descargas","footer.about":"Acerca de","footer.community":"Comunidad","footer.support":"Soporte","footer.news":"Novedades","footer.licenses":"Licencias","footer.project":"Proyecto","footer.versions":"Versiones","footer.philosophy":"Filosofía","footer.contact":"Contacto","footer.rights":"© 2026 VOLTRIX. Todos los derechos reservados.","footer.made":"Hecho con cuidado para Windows 10 (22H2) y Windows 11.",
+      "auth.kicker":"Cuenta VOLTRIX","auth.sideTitle":"Tu VOLTRIX, siempre a mano.","auth.sideText":"Entra con tu cuenta sincronizada para vincular tu licencia, consultar su caducidad y descargar la última versión verificada.","auth.login":"Entrar","auth.register":"Crear cuenta","auth.welcome":"Bienvenido de vuelta","auth.loginSub":"Entra para ver el estado de tu licencia y tus descargas.","auth.emailUser":"Correo o usuario","auth.password":"Contraseña","auth.passwordPlaceholder":"Tu contraseña","auth.remember":"Recordarme","auth.forgot":"¿Olvidaste tu contraseña?","auth.resend":"Reenviar correo de confirmación","auth.noAccount":"¿No tienes cuenta?","auth.createFree":"Créala gratis","auth.createTitle":"Créate una cuenta","auth.createSub":"Guarda tu key, consulta su caducidad y descarga VOLTRIX desde un solo sitio.","auth.name":"Nombre","auth.email":"Correo","auth.repeatPassword":"Repite la contraseña","auth.createSubmit":"Crear cuenta","auth.haveAccount":"¿Ya tienes cuenta?","auth.signInHere":"Entra aquí",
+      "dash.downloads":"Descargas","dash.account":"Cuenta","dash.logout":"Cerrar sesión","dash.quick":"Acciones rápidas","dash.downloadExe":"Descargar VOLTRIX 4.0","dash.join":"Entrar al Discord","dash.unlinked":"Sin vincular","dash.noKey":"Aún no has vinculado ninguna key.","dash.policy":"Estado de la política","dash.recheck":"Volver a comprobar","dash.policyState":"Sin comprobar","dash.lastCheck":"Última comprobación","dash.downloadTitle":"La última versión.","dash.downloadText":"Descarga oficial de VOLTRIX. Solo se distribuye el ejecutable; el panel interno no se comparte.","dash.verify":"Comprobación firmada","dash.verifyText":"La política se verifica con la firma pública de VOLTRIX cuando el navegador lo permite.","dash.storeNote":"La key se guarda solo en este navegador. Para usar VOLTRIX no hace falta tener la web abierta.","dash.accountLead":"Gestiona tus datos de acceso. Todo se guarda en este navegador.","dash.password":"Contraseña","dash.currentPassword":"Contraseña actual","dash.newPassword":"Nueva contraseña","dash.changePassword":"Cambiar contraseña","dash.deleteTitle":"Eliminar cuenta","dash.deleteLead":"Borra tu cuenta y la key guardada de este navegador. No afecta a tu key real ni a tu instalación.","dash.deleteSubmit":"Sí, eliminar mi cuenta"
+    }
+  };
+
+  function applyWebLanguage(lang){
+    var chosen = lang === "es" ? "es" : "en";
+    try { localStorage.setItem("voltrix_web_lang", chosen); } catch (_) {}
+    document.documentElement.lang = chosen;
+    var toggle = document.getElementById("langToggle");
+    if (toggle) toggle.textContent = chosen === "en" ? "EN" : "ES";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+      var key = el.getAttribute("data-i18n");
+      if (!WEB_I18N[chosen][key]) return;
+      var icon = el.querySelector("svg");
+      if (icon) {
+        var iconHtml = icon.outerHTML;
+        var rest = el.textContent.trim();
+        el.innerHTML = iconHtml + " " + WEB_I18N[chosen][key];
+      } else {
+        el.textContent = WEB_I18N[chosen][key];
+      }
+    });
+  }
 
   var ACCOUNTS_KEY = "vx.accounts.v1";
   var SESSION_KEY = "vx.session.v1";
@@ -3323,6 +3381,19 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     });
   }
 
+  function bindLanguage(){
+    var saved = "en";
+    try { saved = localStorage.getItem("voltrix_web_lang") || "en"; } catch (_) {}
+    var toggle = document.getElementById("langToggle");
+    if (toggle) {
+      toggle.addEventListener("click", function(){
+        var next = document.documentElement.lang === "es" ? "en" : "es";
+        applyWebLanguage(next);
+      });
+    }
+    applyWebLanguage(saved);
+  }
+
   function bindDashboard(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-dash]"), function(btn){
       btn.addEventListener("click", function(){ navigateDash(btn.getAttribute("data-dash")); });
@@ -3408,6 +3479,7 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     if (cached && typeof cached === "object") policyState = cached;
     renderPolicy();
     updateNav();
+    bindLanguage();
     bindAuth();
     bindDashboard();
     bindProfile();
