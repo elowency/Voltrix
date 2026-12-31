@@ -1164,8 +1164,8 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
   <h2 class="rv" data-i18n="downloads.title">Download <em>VOLTRIX 4.0</em></h2>
   <div class="dl">
     <div class="box rv">
-      <div class="row"><span data-i18n="downloads.version">Version</span><b>4.0</b></div>
-      <div class="row"><span data-i18n="downloads.size">Size</span><b id="landingBuildSize">66,60 MB</b></div>
+      <div class="row"><span data-i18n="downloads.version">Version</span><b>4.0.2</b></div>
+      <div class="row"><span data-i18n="downloads.size">Size</span><b id="landingBuildSize">66,61 MB</b></div>
       <div class="row"><span data-i18n="downloads.system">Operating system</span><b>Windows 10 / 11</b></div>
       <div class="row"><span data-i18n="downloads.requirements">Minimum requirements</span><b>Windows 10 (22H2) and Windows 11</b></div>
     </div>
@@ -1412,7 +1412,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
             </article>
             <article class="stat-card">
               <span class="stat-ic"><svg class="ic"><use href="#dl"/></svg></span>
-              <div><small>Versión</small><b>4.0</b><span>Windows 10 (22H2) / 11</span></div>
+              <div><small>Versión</small><b>4.0.2</b><span>Windows 10 (22H2) / 11</span></div>
             </article>
           </div>
           <div class="dash-grid-2">
@@ -1429,7 +1429,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
             <article class="panel">
               <div class="panel-head"><h2>Acciones rápidas</h2></div>
               <div class="quick-list">
-                <a class="quick-link" id="quickDownload" href="https://github.com/elowency/Voltrix/releases/latest/download/Voltrix.exe" target="_blank" rel="noopener"><svg class="ic"><use href="#dl"/></svg><span>Descargar Voltrix 4.0</span><svg class="ic ar"><use href="#ar"/></svg></a>
+                <a class="quick-link" id="quickDownload" href="https://github.com/elowency/Voltrix/releases/download/v4.0.2/Voltrix.exe" target="_blank" rel="noopener"><svg class="ic"><use href="#dl"/></svg><span>Descargar Voltrix 4.0</span><svg class="ic ar"><use href="#ar"/></svg></a>
                 <button class="quick-link" type="button" data-go-dash="licencia"><svg class="ic"><use href="#key"/></svg><span>Vincular o revisar mi key</span><svg class="ic ar"><use href="#ar"/></svg></button>
                 <a class="quick-link" href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener"><svg class="ic f"><use href="#dc"/></svg><span>Entrar al Discord</span><svg class="ic ar"><use href="#ar"/></svg></a>
                 <button class="quick-link" type="button" id="quickLogout"><svg class="ic"><use href="#logout"/></svg><span>Cerrar sesión</span><svg class="ic ar"><use href="#ar"/></svg></button>
@@ -1483,16 +1483,16 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
               <h2>Voltrix <span>4.0</span></h2>
               <p>Windows 10 (22H2) y Windows 11. Instalador <b>.exe</b> autosuficiente, sin dependencias.</p>
               <div class="dl-actions">
-                <a class="btn p" id="dashDownload" href="https://github.com/elowency/Voltrix/releases/latest/download/Voltrix.exe" target="_blank" rel="noopener"><svg class="ic"><use href="#dl"/></svg>Descargar .exe</a>
+                <a class="btn p" id="dashDownload" href="https://github.com/elowency/Voltrix/releases/download/v4.0.2/Voltrix.exe" target="_blank" rel="noopener"><svg class="ic"><use href="#dl"/></svg>Descargar .exe</a>
                 <a class="btn ghost" href="https://discord.gg/Nr7tj3M26z" target="_blank" rel="noopener"><svg class="ic"><use href="#help"/></svg>Soporte</a>
               </div>
             </article>
             <article class="panel">
               <div class="panel-head"><h2>Detalles del build</h2></div>
               <div class="dl-meta">
-                <div class="meta-row"><small data-i18n="downloads.size">Size</small><b id="buildSizeText">69.838.473 bytes · 66,60 MB</b></div>
-                <div class="meta-row"><small>SHA-256</small><button class="hash-btn" id="copyHash" type="button"><span id="hashText">BD5D9464…71CB4D9E</span><svg class="ic"><use href="#copy"/></svg></button></div>
-                <div class="meta-row"><small>Versión</small><b>4.0 · Diciembre 2026</b></div>
+                <div class="meta-row"><small data-i18n="downloads.size">Size</small><b id="buildSizeText">69.840.733 bytes · 66,61 MB</b></div>
+                <div class="meta-row"><small>SHA-256</small><button class="hash-btn" id="copyHash" type="button"><span id="hashText">6ADEB3D6…5458DBAD</span><svg class="ic"><use href="#copy"/></svg></button></div>
+                <div class="meta-row"><small>Versión</small><b>4.0.2 · Diciembre 2026</b></div>
               </div>
             </article>
           </div>
@@ -1566,7 +1566,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:rgba(7,8,10,
 
 <script>
 // Pega aquí el link de descarga del instalador .exe cuando lo tengas.
-const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/download/Voltrix.exe";
+const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/download/v4.0.2/Voltrix.exe";
 
 (function(){
   var btn=document.getElementById('dlBtn'),txt=document.getElementById('dlTxt'),note=document.getElementById('dlNote');
@@ -1658,8 +1658,8 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
   "use strict";
 
   var DEFAULTS = {
-    appVersion: "4.0",
-    downloadUrl: "https://github.com/elowency/Voltrix/releases/latest/download/Voltrix.exe",
+    appVersion: "4.0.2",
+    downloadUrl: "https://github.com/elowency/Voltrix/releases/download/v4.0.2/Voltrix.exe",
     discordUrl: "https://discord.gg/Nr7tj3M26z",
     policyUrls: [
       "https://cdn.jsdelivr.net/gh/elowency/voltrix-license@main/license_policy.json",
@@ -1669,10 +1669,10 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     supabaseUrl: "https://thtwksbsdpbduskogsoq.supabase.co",
     supabaseAnonKey: "sb_publishable_KmYcfgyEt9tYfRL-kbPz7w_ZRy2azk-",
     build: {
-      version: "4.0",
-      size: "69.838.473 bytes",
-      sizeMb: "66,60 MB",
-      sha256: "BD5D9464BBF46255CF832592EA04C188B96A86E1FD97EC4F6015F42871CB4D9E"
+      version: "4.0.2",
+      size: "69.840.733 bytes",
+      sizeMb: "66,61 MB",
+      sha256: "D3DD66DB362B905CBF3A2CC28A7D1AA087AF8D13DCBFF05C7B407BD178D438A7"
     }
   };
   var CFG = Object.assign({}, DEFAULTS, window.VOLTRIX_WEB_OVERRIDES || {});
@@ -2452,7 +2452,7 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
       var payload = decodePayload(envelope.payload);
       if (!payload || payload.app !== "Voltrix") continue;
       var signature = await verifyEnvelope(envelope);
-      if (signature.supported && !signature.ok) continue;
+      if (!signature.supported || !signature.ok) continue;
       var issuedMs = Date.parse(String(payload.issuedAt || "")) || 0;
       candidates.push({
         payload: payload,
@@ -2467,6 +2467,9 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     return candidates[0];
   }
   function evaluateHash(policy, hash){
+    if (!policy || policy.verified !== true) {
+      return { status: "pending", expiresAt: null, dev: false, message: "No se pudo verificar la firma de la política." };
+    }
     var payload = policy.payload;
     var now = Date.now();
     var devKeys = Array.isArray(payload.devKeys) ? payload.devKeys : [];
@@ -2897,8 +2900,16 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
       }
       if (!silent) toast("Licencia comprobada", "La política se ha actualizado.", "good");
     } catch (err) {
-      policyState = Object.assign({}, policyState || {}, { checkedAt: Date.now(), error: true });
+      policyState = Object.assign({}, policyState || {}, { error: true });
       renderPolicy();
+      var staleAccount = getAccount();
+      if (staleAccount && staleAccount.license) {
+        staleAccount.license.status = "pending";
+        staleAccount.license.message = "No se pudo revalidar la licencia. Comprueba tu conexión y vuelve a intentarlo.";
+        staleAccount.license.lastAttemptAt = Date.now();
+        updateAccount(staleAccount);
+        renderLicense(staleAccount);
+      }
       if (!silent) toast("No se pudo comprobar", err.message || "Revisa tu conexión.", "bad");
     } finally {
       if (button) { button.disabled = false; button.textContent = "Volver a comprobar"; }
@@ -2935,6 +2946,7 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     busy(button, true, "Comprobando…");
     try {
       var policy = await fetchPolicy();
+      if (policy.verified !== true) throw new Error("Este navegador no puede verificar firmas Ed25519; no se puede vincular la key con seguridad.");
       applyPolicy(policy);
       var hash = await sha256Hex(norm);
       var result = evaluateHash(policy, hash);
@@ -3494,7 +3506,14 @@ const DOWNLOAD_URL = "https://github.com/elowency/Voltrix/releases/latest/downlo
     }
     if (getAccount()) {
       renderAll();
+      void ensurePolicyFresh();
     }
+    var revalidateLicense = function(){ void ensurePolicyFresh(); };
+    window.addEventListener("focus", revalidateLicense);
+    document.addEventListener("visibilitychange", function(){
+      if (!document.hidden) revalidateLicense();
+    });
+    window.setInterval(revalidateLicense, 15 * 60 * 1000);
     window.addEventListener("storage", function(event){
       if (event.key !== ACCOUNTS_KEY && event.key !== SESSION_KEY) return;
       updateNav();
